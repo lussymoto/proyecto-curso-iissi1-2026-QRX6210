@@ -94,20 +94,17 @@ Todos estos pueden ser un mismo usuario, aunque entendemos que un crítico tambi
 
 #### R.F.01. Consultar comentarios por capítulo
 
-Como lector,
-quiero poder escribir y leer comentarios en los capítulos de un fanfic,
-para expresar mi opinión públicamente sobre cada capítulo por separado.
+Como usuario,
+quiero leer todos los comentarios que se hayan dejado en un capítulo concreto de un fanfic.
 
 **Prueba de aceptación**
 - Se publica un comentario en un capítulo y aparece correctamente.
 - Se entra en un capítulo con comentarios y se pueden leer.
-- Se intenta publicar un comentario vacío y aparece un mensaje de error.
 
 #### R.F.02. Consultar escritores
 
-Como lector,
-quiero poder seguir a escritores que me gusten,
-para recibir recomendaciones sobre sus historias.
+Como usuario,
+quiero poder consultar la lista de los usuarios a los que estoy siguiendo.
 
 **Prueba de aceptación**
 - Se sigue a un escritor y aparece en la lista de escritores seguidos.

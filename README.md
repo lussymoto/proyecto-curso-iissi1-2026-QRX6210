@@ -470,33 +470,34 @@ En este escenario de prueba, tenemos a tres usuarios: u1 (snail_snake), u2 (Sh4k
 
 - Matriz de trazabilidad entre los elementos del modelo conceptual y los requisitos.
 
-|          | Usuario    | Fanfic     | Valoración | Comentario | Tag        | Biblioteca | ElemBiblio | Capitulo   | Hilo       |
-|:---------|:-----------|:-----------|:-----------|:-----------|:-----------|:-----------|:-----------|:-----------|:-----------|
-| R.I.01   | x           | X          |           |            | X          |            |            | X          |            |
-| R.I.02   | X          |X            |            |            |            |X            |X            |            |X            |
-| R.I.03   |            |X            |            | X          |            |            |            | X          |            |
-| R.I.04   |X            |X            |            |            |            |            |            |            | X          |
-| R.I.05   |X            | X           |            | X          |            |            |            |X            |            |
-| R.I.06   |            |            |            |            | X          |            |            |            |            |
-| R.I.07   |X            |X            | X          |            |            |            |            |            |            |
-| R.F.01   | X           | X           |            |X            |            |            |            |X            |            |
-| R.F.02   |X            |            |            |            |            |            |            |            |            |
-| R.F.03   | X           |  X          |            |            |            | X           | X           |            |            |
-| R.F.04   |            | X           |            |            | X           |            |            |            |            |
-| R.F.05   |X            | X           |            |            | X           | X           | X           |            | X           |
-| R.F.06   |X            | X           |            |            |            | X           |X            |            |            |
-| R.F.07   |X            | X           |            |            |            |            |            |            |X            |
-| R.F.08   |X            |            |            |            |            |            |            |            | X           |
-| R.F.09   | X           |            |            |            |            |            |            |            |            |
-| R.F.10   | X           |  X          |            |            | X           |            |            |            |            |
-| R.F.11   | X           |            |            |            | X           |            |            |            |            |
-| R.F.12   |            | X           |            |            | X           |            |            |            |            |
-| R.N.01   | X           |  X          |            |X            |            |            |            | x           |  X          |
-| R.N.02   | X           |            |            |            |            |            |            |            |            |
-| R.N.03   |            |  X          |            |            |            |            |            | X           |            |
-| R.N.04   | X           | X           |            |            |            | X           | X           |            |            |
-| R.N.05   |            |            |            |            |            |            |            | X           |            |
-| R.N.06   |X            | X           |            |            | X           |            |            |            |            |
+|          | Usuario    | Fanfic     | Valoración | Comentario | Tag        | ElemBiblio | Capitulo   | Hilo       |
+|:---------|:-----------|:-----------|:-----------|:-----------|:-----------|:-----------|:-----------|:-----------|
+| R.I.01   | X           | X          |           |            | X          |            | X          |            |
+| R.I.02   | X          |X            |            |            |            |X            |            |X            |
+| R.I.03   |            |X            |            | X          |            |            | X          |            |
+| R.I.04   |X            |X            |            |            |            |            |            | X          |
+| R.I.05   |X            | X           |            | X          |            |            |X            |            |
+| R.I.06   |            |            |            |            | X          |            |            |            |
+| R.I.07   |X            |X            | X          |            |            |            |            |            |
+| R.F.01   | X           | X           |            |X            |            |            |X            |            |
+| R.F.02   |X            |            |            |            |            |            |            |            |
+| R.F.03   | X           |  X          |            |            |            | X           |            |            |
+| R.F.04   |            | X           |            |            | X           |            |            |            |
+| R.F.05   |X            | X           |            |            | X           | X           |            | X           |
+| R.F.06   |X            | X           |            |            |            |X            |            |            |
+| R.F.07   |X            | X           |            |            |            |            |            |X            |
+| R.F.08   |X            |            |            |            |            |            |            | X           |
+| R.F.09   | X           |            |            |            |            |            |            |            |
+| R.F.10   | X           |  X          |            |            | X           |            |            |            |
+| R.F.11   | X           |            |            |            | X           |            |            |            |
+| R.F.12   |            | X           |            |            | X           |            |            |            |
+| R.N.01   | X           |  X          |            |X            |            |            | x           |  X          |
+| R.N.02   | X           |            |            |            |            |            |            |            |
+| R.N.03   |            |  X          |            |            |            |            | X           |            |
+| R.N.04   | X           | X           |            |            |            | X           |            |            |
+| R.N.05   |            |            |            |            |            |            | X           |            |
+| R.N.06   |X            | X           |            |            | X           |            |            |            |
+| R.N.07   |X            | X           | X           |            |            |            |            |            |
 
 
 -- fin entregable 2 --

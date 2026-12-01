@@ -491,7 +491,7 @@ En este escenario de prueba, tenemos a tres usuarios: u1 (snail_snake), u2 (Sh4k
 | R.F.10   | X           |  X          |            |            | X           |            |            |            |
 | R.F.11   | X           |            |            |            | X           |            |            |            |
 | R.F.12   |            | X           |            |            | X           |            |            |            |
-| R.N.01   | X           |  X          |            |X            |            |            | x           |  X          |
+| R.N.01   | X           |  X          |            |X            |            |            | X           |  X          |
 | R.N.02   | X           |            |            |            |            |            |            |            |
 | R.N.03   |            |  X          |            |            |            |            | X           |            |
 | R.N.04   | X           | X           |            |            |            | X           |            |            |

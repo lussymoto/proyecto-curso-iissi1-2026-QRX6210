@@ -352,7 +352,7 @@ quiero que un mismo correo electrónico no pueda crear más de una cuenta.
 - El sistema no permite registrar una cuenta con un correo electrónico ya utilizado.
 - Si se intenta utilizar un correo ya registrado, el sistema muestra un mensaje de error.
 
-##### R.N.03. Creación de capítulos en orden
+##### R.N.03. Creación de capítulos consecutivos
 
 Como desarrollador de la página,
 quiero que el número de un capítulo no pueda ser mayor a la cantidad de capítulos que tiene el fanfic,
@@ -394,6 +394,14 @@ quiero que un fanfic no pueda publicarse sin tener un título y al menos un fand
 - El sistema impide publicar un fanfic sin título.
 - El sistema impide publicar un fanfic sin ningún fandom asociado.
 
+##### R.N.07. Valorar Fanfics Ajenos
+
+Como desarrollador de la página,
+quiero que un usuario solo pueda valorar fanfics que no ha creado.
+
+**Prueba de aceptación**
+- Un usuario trata de valorar un fanfic de otro usuario y el sistema se lo permite.
+- Un usuario trata de hacer una valoración de su propio fanfic y el sistema no le deja.
 
 ### 4.2. Mapa de historias de usuario (opcional)
 
@@ -429,13 +437,13 @@ para poder leer fanfics independientemente del navegador que utilice.
 
 ### 5.1. Diagramas de clases UML
 
-<img width="1272" height="1143" alt="Diagrama de clases UML" src="https://github.com/user-attachments/assets/87dc9554-22d9-4416-a7cd-7a9d68512e77" />
+<img width="1324" height="1182" alt="Diagrama de clases UML" src="https://github.com/user-attachments/assets/07012b51-8f8b-4c60-ab5f-0ee879297832" />
 
 ### 5.2. Escenarios de prueba
 
 #### 5.2.1 Diagrama de objetos UML
 
-<img width="2200" height="1862" alt="Diagramas de objetos UML" src="https://github.com/user-attachments/assets/965b912d-5db6-431a-a37d-4d2c1ba7a19e" />
+<img width="2200" height="1849" alt="Diagramas de objetos UML" src="https://github.com/user-attachments/assets/a6d59201-4ffe-44d8-be5a-eae258253ac9" />
 
 #### 5.2.2 Descripción textual
 

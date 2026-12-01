@@ -434,19 +434,20 @@ para poder leer fanfics independientemente del navegador que utilice.
 
 ### 5.1. Diagramas de clases UML
 
-<img width="1299" height="1166" alt="Diagrama de clases UML" src="https://github.com/user-attachments/assets/52789ce0-6f2f-4815-b4e9-211b0dd5d489" />
+<img width="1314" height="1198" alt="Diagrama de clases UML" src="https://github.com/user-attachments/assets/5ef2897f-cb69-49a4-9dcd-3c929b8bd30f" />
 
 ### 5.2. Escenarios de prueba
 
 #### 5.2.1 Diagrama de objetos UML
 
-<img width="2200" height="1849" alt="Diagramas de objetos UML" src="https://github.com/user-attachments/assets/a6d59201-4ffe-44d8-be5a-eae258253ac9" />
+<img width="2200" height="1808" alt="Diagramas de objetos UML" src="https://github.com/user-attachments/assets/e8f0cc36-3973-4846-aecf-c05dba91e7ff" />
 
 #### 5.2.2 Descripción textual
 
 En este escenario de prueba, tenemos a tres usuarios: u1 (snail_snake), u2 (Sh4kesp3are) y u3 (AmanteProsa). Los tres tienen su nombre, email y contraseña.
 
 - u1 y u2 tienen un fanfic creado (f1 y f2). u3 no ha creado ninguno.
+- u1 sigue a u2.
 - u1 y u3 tienen un fanfic almacenado en su biblioteca, que resulta ser f2. u2 no ha leído ni guardado ninguno.
 - El fanfic de u1 (f1) tiene:
   - 1 capítulo

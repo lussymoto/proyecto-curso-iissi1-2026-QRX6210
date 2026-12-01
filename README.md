@@ -437,7 +437,7 @@ para poder leer fanfics independientemente del navegador que utilice.
 
 ### 5.1. Diagramas de clases UML
 
-<img width="1324" height="1182" alt="Diagrama de clases UML" src="https://github.com/user-attachments/assets/07012b51-8f8b-4c60-ab5f-0ee879297832" />
+<img width="1299" height="1166" alt="Diagrama de clases UML" src="https://github.com/user-attachments/assets/52789ce0-6f2f-4815-b4e9-211b0dd5d489" />
 
 ### 5.2. Escenarios de prueba
 

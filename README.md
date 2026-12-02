@@ -154,14 +154,14 @@ para acceder rápidamente a ellas.
 **Prueba de aceptación**
 - Se listan únicamente los fanfics añadidos a la biblioteca del usuario que se han marcado como favoritos.
 
-#### R.F.08. Consultar Hilos de un fanfic
+#### R.F.08. Consultar Fanfics por Escritor
 
-Como usuario,
-quiero poder ver todos los hilos que se han hecho a partir de un fanfic, ordenados por el número de respuestas que tengan.
+Como lector,
+quiero poder acceder a todos los fanfics que haya hecho un único usuario, cada fanfic junto con la media de todas las valoraciones que tenga.
 
 **Prueba de aceptación**
-- Se listan los hilos asociados a un fanfic mostrando el total de respuestas de cada uno, ordenados descendentemente por dicho total.
-- Si el fanfic no tiene hilos, se muestra una lista vacía.
+- Se listan los fanfics cuyo autor sea el usuario seleccionado.
+- En caso de seleccionar un usuario sin fanfics, la lista se muestra vacía.
 
 #### R.F.09. Consultar Tags de un Fanfic
 
@@ -171,16 +171,24 @@ quiero poder visualizar todos los tags de un fanfic, agrupados por el tipo de ta
 **Prueba de aceptación**
 - Se consulta un fanfic y sus etiquetas se muestran agrupadas y diferenciadas por tipo.
 
-#### R.F.10. Consultar Fanfics por Escritor
+#### R.F.10. Consultar Tags más populares de un Fandom
 
 Como lector,
-quiero poder acceder a todos los fanfics que haya hecho un único usuario, cada fanfic junto con la media de todas las valoraciones que tenga.
+quiero poder consultar los tags que más se repitan en un mismo fandom (usados en un mínimo de historias).
+
+**Prueba de aceptación:**
+- Se seleccionan los tags asociados a fanfics de un fandom cuyas apariciones superen el mínimo fijado.
+
+#### R.F.11. Consultar Hilos de un fanfic
+
+Como usuario,
+quiero poder ver todos los hilos que se han hecho a partir de un fanfic, ordenados por el número de respuestas que tengan.
 
 **Prueba de aceptación**
-- Se listan los fanfics cuyo autor sea el usuario seleccionado.
-- En caso de seleccionar un usuario sin fanfics, la lista se muestra vacía.
+- Se listan los hilos asociados a un fanfic mostrando el total de respuestas de cada uno, ordenados descendentemente por dicho total.
+- Si el fanfic no tiene hilos, se muestra una lista vacía.
 
-#### R.F.11. Consultar Hilos de un Usuario
+#### R.F.12. Consultar Hilos de un Usuario
 
 Como usuario,
 quiero poder acceder a todos los hilos escritos por un único usuario,
@@ -190,13 +198,6 @@ para ver su opinión sobre varios fanfics.
 - Se listan los hilos cuyo autor sea el usuario seleccionado.
 - En caso de seleccionar un usuario sin hilos, la lista se muestra vacía.
 
-#### R.F.12. Consultar Tags más populares de un Fandom
-
-Como lector,
-quiero poder consultar los tags que más se repitan en un mismo fandom (usados en un mínimo de historias).
-
-**Prueba de aceptación:**
-- Se seleccionan los tags asociados a fanfics de un fandom cuyas apariciones superen el mínimo fijado.
 
 #### 4.1.1. Requisitos de información
 

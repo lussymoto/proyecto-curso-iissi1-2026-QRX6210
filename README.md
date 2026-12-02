@@ -138,7 +138,7 @@ quiero obtener el listado de fanfics asociados a un tag de tipo fandom.
 
 #### R.F.06. Consultar Fanfics en la Biblioteca
 Como lector,  
-quiero consultar las historias de mi biblioteca filtrando según su estado ("sinLeer", "leyendo", "leído"),  
+quiero consultar las historias de mi biblioteca filtrando según su estado ("sinEmpezar", "leyendo", "leido"),  
 para organizar mis lecturas pendientes y completadas.
 
 **Prueba de aceptación:**
@@ -233,7 +233,7 @@ quiero disponer de la siguiente información relacionada con mi cuenta:
 - Fanfics publicados por mí
 - Fanfics de mi biblioteca
 - Por cada fanfic de mi biblioteca:
-  - Si está sin leer, en proceso, o leído
+  - Si está sin empezar la lectura, en proceso, o leído
   - Si está marcado como favorito o no
 - Escritores seguidos
 - Hilos guardados
@@ -417,13 +417,15 @@ para poder leer fanfics independientemente del navegador que utilice.
 
 ### 5.1. Diagramas de clases UML
 
-<img width="1314" height="1198" alt="Diagrama de clases UML" src="https://github.com/user-attachments/assets/5ef2897f-cb69-49a4-9dcd-3c929b8bd30f" />
+<img width="1291" height="1064" alt="Diagrama de clases UML" src="https://github.com/user-attachments/assets/abeec993-9f02-4523-849a-ee3c2827b3b0" />
+
 
 ### 5.2. Escenarios de prueba
 
 #### 5.2.1 Diagrama de objetos UML
 
-<img width="2200" height="1808" alt="Diagramas de objetos UML" src="https://github.com/user-attachments/assets/e8f0cc36-3973-4846-aecf-c05dba91e7ff" />
+<img width="2200" height="1431" alt="Diagramas de objetos UML" src="https://github.com/user-attachments/assets/c1789885-c410-4194-b96d-998a988aac7d" />
+
 
 #### 5.2.2 Descripción textual
 
@@ -442,9 +444,9 @@ En este escenario de prueba, tenemos a tres usuarios: u1 (snail_snake), u2 (Sh4k
   - Su tag obligatorio de tipo Fandom ("Hamlet")
   - El mismo tag de tipo Género ("comedia"), ambos fanfics comparten el tag
   - Un tag de tipo Extra ("en prosa")
-- u3 ha dejado un comentario en el Capítulo 1 (c1) de f2 y ha dejado una valoración en el fanfic con una puntuación de 7,8
-- u1 ha empezado un hilo (h1) sobre f2
-- u2 ha dejado un comentario en el hilo h1 sobre su fanfic, y u1 le ha contestado con un nuevo comentario 
+- u3 ha dejado un comentario en el Capítulo 1 (c1) de f2 y ha dejado una valoración en el fanfic con una puntuación de 7,8.
+- u1 ha empezado un hilo (h1) sobre f2.
+- u2 ha dejado un comentario en el hilo h1 sobre su fanfic, y u1 le ha contestado con un nuevo comentario.
 
 
 ## 6. Matrices de trazabilidad

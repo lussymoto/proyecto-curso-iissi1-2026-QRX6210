@@ -92,127 +92,111 @@ Todos estos pueden ser un mismo usuario, aunque entendemos que un crítico tambi
 
 ### 4.1. Requisitos funcionales
 
-#### R.F.01. Consultar comentarios por capítulo
+#### R.F.01. Consultar Comentarios por Capítulo
 
 Como usuario,
 quiero leer todos los comentarios que se hayan dejado en un capítulo concreto de un fanfic.
 
 **Prueba de aceptación**
-- Se publica un comentario en un capítulo y aparece correctamente.
-- Se entra en un capítulo con comentarios y se pueden leer.
+- Se selecciona un capítulo con comentarios y se listan todos indicando autor, texto y fecha.
+- Se selecciona un capítulo sin comentarios y la lista se muestra vacía.
 
-#### R.F.02. Consultar escritores
+#### R.F.02. Consultar Escritores seguidos
 
 Como usuario,
 quiero poder consultar la lista de los usuarios a los que estoy siguiendo.
 
 **Prueba de aceptación**
-- Se sigue a un escritor y aparece en la lista de escritores seguidos.
-- Se deja de seguir a un escritor y desaparece de la lista.
-- Se intenta seguir dos veces al mismo escritor y solo aparece una vez.
+- El sistema muestra el listado de usuarios a los que el usuario activo sigue.
+- Si el usuario no sigue a nadie, el listado aparece vacío.
 
-#### R.F.03. Consultar actualizaciones
-
-Como usuario,
-quiero recibir una notificación cuando alguien a quien sigo suba un fanfic nuevo o cuando se actualice un fanfic que estoy leyendo.
-
-**Prueba de aceptación**
-- Un escritor seguido publica un fanfic nuevo y el usuario recibe una notificación.
-- Se actualiza un fanfic que el usuario está leyendo y recibe una notificación.
-- Un escritor que no sigue el usuario publica un fanfic y no recibe una notificación.
-
-#### R.F.04. Búsqueda avanzada
-
-Como usuario,
-quiero poder realizar búsquedas en el sistema con distintos filtros y criterios de ordenación,
-para encontrar con más facilidad lo que estoy buscando.
-
-**Prueba de aceptación**
-- Se realiza una búsqueda con un filtro y aparecen únicamente los resultados que cumplen ese filtro.
-- Se utilizan varios filtros y todos los resultados cumplen todos ellos.
-- Se ordenan los resultados y aparecen en el orden elegido.
-
-#### R.F.05. Consultar recomendaciones
+#### R.F.03. Consultar Fanfics por Título o Descripción
 
 Como lector,
-quiero recibir recomendaciones por parte del sistema, sobre fanfics, escritores, fandoms e hilos que podrían gustarme en base a mi actividad en la página,
-para tener una experiencia personalizada que facilite descubrir partes de la página que me gusten.
+quiero buscar fanfics introduciendo una palabra o fragmento que coincida con el título o la descripción del fanfic.
 
 **Prueba de aceptación**
-- Se consultan varios fanfics y el sistema muestra recomendaciones relacionadas.
-- Se siguen escritores y sus historias aparecen en las recomendaciones.
-- Se marca un nuevo fanfic como favorito y se actualizan las recomendaciones.
+- Se busca con un texto y aparecen solo los fanfics que lo contengan en su título o descripción.
+- Se busca con el texto vacío y aparecen todos los fanfics.
 
-#### R.F.06. Consultar Fanfics Favoritos 
+#### R.F.04. Consultar Fanfics por Tag
 
 Como lector,
-quiero poder marcar fanfics como favoritos y acceder a ellos en su propia pestaña,
-para encontrarlos más fácilmente y recibir recomendaciones en base a ellos.
+quiero obtener el listado de fanfics asociados a un tag específico (personaje, género o extra).
 
 **Prueba de aceptación**
-- Se marca un fanfic como favorito y aparece en la pestaña de favoritos.
-- Se quita un fanfic de favoritos y desaparece de la pestaña.
-- Se intenta añadir dos veces el mismo fanfic a favoritos y solo aparece una vez.
+- Se selecciona un tag y se muestran todos los fanfics vinculados a él.
+- Si ningún fanfic tiene ese tag asignado, el resultado es vacío.
 
-#### R.F.07. Crear Hilos 
+#### R.F.05. Consultar Fanfics por Fandom
 
 Como lector,
-quiero poder abrir un hilo sobre un fanfic que he leído,
-para crear un espacio en el que hablar sobre un tema de interés del fanfic.
+quiero obtener el listado de fanfics asociados a un tag de tipo fandom.
 
 **Prueba de aceptación**
-- Se crea un hilo sobre un fanfic y aparece asociado a ese fanfic.
-- Se entra en un fanfic y se pueden ver los hilos creados sobre él.
-- Se intenta crear un hilo sin asociarlo a un fanfic y aparece un mensaje de error.
+- Se selecciona un fandom y se devuelven todos los fanfics clasificados bajo el mismo.
 
-#### R.F.08. Consultar de Hilos 
+#### R.F.06. Consultar Fanfics en la Biblioteca
+Como lector,  
+quiero consultar las historias de mi biblioteca filtrando según su estado ("sinLeer", "leyendo", "leído"),  
+para organizar mis lecturas pendientes y completadas.
+
+**Prueba de aceptación:**
+- Se aplica el filtro de estado y se devuelven exclusivamente los fanfics de la biblioteca del usuario con ese estado asignado.
+- Si el usuario ha marcado ningún fanfic como favorito, la lista estará vacía.
+
+#### R.F.07. Consultar Fanfics Favoritos
+
+Como lector,
+quiero consultar la lista de historias que he marcado como favoritas,
+para acceder rápidamente a ellas.
+
+**Prueba de aceptación**
+- Se listan únicamente los fanfics añadidos a la biblioteca del usuario que se han marcado como favoritos.
+
+#### R.F.08. Consultar Hilos de un fanfic
 
 Como usuario,
-quiero poder guardar los hilos que me interesen,
-para archivarlos y poder encontrarlos más tarde.
+quiero poder ver todos los hilos que se han hecho a partir de un fanfic, ordenados por el número de respuestas que tengan.
 
 **Prueba de aceptación**
-- Se guarda un hilo y aparece en la lista de hilos guardados.
-- Se elimina un hilo guardado y desaparece de la lista.
-- Se cierra y vuelve a abrir la sesión y los hilos guardados siguen apareciendo.
+- Se listan los hilos asociados a un fanfic mostrando el total de respuestas de cada uno, ordenados descendentemente por dicho total.
+- Si el fanfic no tiene hilos, se muestra una lista vacía.
 
-#### R.F.09. Consultar Notificaciones
+#### R.F.09. Consultar Tags de un Fanfic
 
 Como usuario,
-quiero poder editar la frecuencia con la que recibo notificaciones
-para modificar mi experiencia en el sistema.
+quiero poder visualizar todos los tags de un fanfic, agrupados por el tipo de tag.
 
 **Prueba de aceptación**
-- Se cambia la frecuencia de las notificaciones y se guarda correctamente.
-- Se desactivan las notificaciones y el usuario deja de recibirlas.
-- Se vuelven a activar las notificaciones y el usuario las recibe de nuevo.
+- Se consulta un fanfic y sus etiquetas se muestran agrupadas y diferenciadas por tipo.
 
-#### R.F.10. Añadir y Quitar Tags
-
-Como escritor,
-quiero poder añadir tags a los fanfics que escriba,
-para que los lectores puedan encontrar mi contenido en base a búsquedas avanzadas.
-
-**Prueba de aceptación**
-- Se añaden tags a un fanfic y aparecen correctamente.
-- Se busca un fanfic mediante uno de sus tags y aparece en los resultados.
-- Se elimina un tag y el fanfic deja de aparecer al buscar por ese tag.
-
-#### R.F.11. Crear Tags
-
-Como escritor,
-quiero poder crear tags que no existan actualmente,
-para expandir los posibles criterios de búsqueda y filtrado de la página.
-
-**Prueba de aceptación**
-- Se intenta crear un tag que ya existe y no se permite.
-- Se crea un tag y a otros escritores les aparece como un tag existente.
-
-#### R.F.12. Consultar Tags
+#### R.F.10. Consultar Fanfics por Escritor
 
 Como lector,
-quiero poder consultar los tags de un fanfic,
-para saber si es de mi interés.
+quiero poder acceder a todos los fanfics que haya hecho un único usuario, cada fanfic junto con la media de todas las valoraciones que tenga.
+
+**Prueba de aceptación**
+- Se listan los fanfics cuyo autor sea el usuario seleccionado.
+- En caso de seleccionar un usuario sin fanfics, la lista se muestra vacía.
+
+#### R.F.11. Consultar Hilos de un Usuario
+
+Como usuario,
+quiero poder acceder a todos los hilos escritos por un único usuario,
+para ver su opinión sobre varios fanfics.
+
+**Prueba de aceptación**
+- Se listan los hilos cuyo autor sea el usuario seleccionado.
+- En caso de seleccionar un usuario sin hilos, la lista se muestra vacía.
+
+#### R.F.12. Consultar Tags más populares de un Fandom
+
+Como lector,
+quiero poder consultar los tags que más se repitan en un mismo fandom (usados en un mínimo de historias).
+
+**Prueba de aceptación:**
+- Se seleccionan los tags asociados a fanfics de un fandom cuyas apariciones superen el mínimo fijado.
 
 #### 4.1.1. Requisitos de información
 

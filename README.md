@@ -319,10 +319,8 @@ quiero que un usuario que no esté registrado sólo pueda actuar como lector,
 para que no se puedan publica fanfics, hilos y comentarios sin asociarlos a una cuenta.
 
 **Prueba de aceptación**
-- Un usuario se registra y puede publicar fanfics y crear hilos
-- Un usuario no registrado puede leer fanfics, capítulos, hilos y comentarios.
-- Un usuario no registrado no puede publicar fanfics ni crear hilos.
-- Un usuario no registrado no puede publicar comentarios.
+- Un usuario se registra y puede publicar fanfics, crear hilos, hacer valoraciones y comentarios, y guardar fanfics en su biblioteca.
+- Un usuario no registrado únicamente puede leer fanfics, capítulos, hilos y comentarios.
 
 ##### R.N.02. Número de cuentas por correo
 
@@ -456,29 +454,29 @@ En este escenario de prueba, tenemos a tres usuarios: u1 (snail_snake), u2 (Sh4k
 |          | Usuario    | Fanfic     | Valoración | Comentario | Tag        | ElemBiblio | Capitulo   | Hilo       |
 |:---------|:-----------|:-----------|:-----------|:-----------|:-----------|:-----------|:-----------|:-----------|
 | R.I.01   | X           | X          |           |            | X          |            | X          |            |
-| R.I.02   | X          |X            |            |            |            |X            |            |X            |
-| R.I.03   |            |X            |            | X          |            |            | X          |            |
+| R.I.02   | X           |X            |            |            |            |X            |            |X            |
+| R.I.03   |             |X            |            | X          |            |            | X          |            |
 | R.I.04   |X            |X            |            |            |            |            |            | X          |
 | R.I.05   |X            | X           |            | X          |            |            |X            |            |
-| R.I.06   |            |            |            |            | X          |            |            |            |
+| R.I.06   |             |             |            |            | X          |            |            |            |
 | R.I.07   |X            |X            | X          |            |            |            |            |            |
-| R.F.01   | X           | X           |            |X            |            |            |X            |            |
-| R.F.02   |X            |            |            |            |            |            |            |            |
-| R.F.03   | X           |  X          |            |            |            | X           |            |            |
-| R.F.04   |            | X           |            |            | X           |            |            |            |
-| R.F.05   |X            | X           |            |            | X           | X           |            | X           |
-| R.F.06   |X            | X           |            |            |            |X            |            |            |
-| R.F.07   |X            | X           |            |            |            |            |            |X            |
-| R.F.08   |X            |            |            |            |            |            |            | X           |
-| R.F.09   | X           |            |            |            |            |            |            |            |
-| R.F.10   | X           |  X          |            |            | X           |            |            |            |
-| R.F.11   | X           |            |            |            | X           |            |            |            |
-| R.F.12   |            | X           |            |            | X           |            |            |            |
-| R.N.01   | X           |  X          |            |X            |            |            | X           |  X          |
+| R.F.01   |            |X            |            | X           |            |            | X           |            |
+| R.F.02   | X           |            |            |            |            |            |            |            |
+| R.F.03   |            |X            |            |            |            |            |            |            |
+| R.F.04   |            |X            |            |            | X           |            |            |            |
+| R.F.05   |            |X            |            |            |X            |            |            |            |
+| R.F.06   |X            |X            |            |            |            |X            |            |            |
+| R.F.07   |X            |X            |            |            |            |X            |            |            |
+| R.F.08   |X            |            |X            |            |            |            |            |            |
+| R.F.09   |            |X            |            |            |X            |            |            |            |
+| R.F.10   |            |X            |            |            |X            |            |            |            |
+| R.F.11   |            |X            |            |X            |            |            |            |X            |
+| R.F.12   |X             |            |            |            |            |            |            |X            |
+| R.N.01   | X           |  X          |X            |X            |            |X            | X           |  X          |
 | R.N.02   | X           |            |            |            |            |            |            |            |
-| R.N.03   |            |  X          |            |            |            |            | X           |            |
+| R.N.03   |             |  X          |            |            |            |            | X           |            |
 | R.N.04   | X           | X           |            |            |            | X           |            |            |
-| R.N.05   |            |            |            |            |            |            | X           |            |
+| R.N.05   |             |            |            |            |            |            | X           |            |
 | R.N.06   |X            | X           |            |            | X           |            |            |            |
 | R.N.07   |X            | X           | X           |            |            |            |            |            |
 

@@ -531,12 +531,21 @@ Comentarios(comentarioId, fechaPublicacion, usuarioId, capituloId, hiloId, comen
 	PK (comentarioId)
 	FK (usuarioId)/Usuarios
 	FK (capituloId)/Capitulos
-    FK (hiloId)/Hilos
-    FK (comentarioRespondidoId)/Comentarios
+	FK (hiloId)/Hilos
+	FK (comentarioRespondidoId)/Comentarios
 ```
 
 ```
-
+Valoraciones(usuarioId, fanficId, puntuacion, texto, fecha)
+	PK (usuarioId, fanficId)
+	FK (usuarioId)/Usuarios
+	FK (fanficId)/Fanfics
+```
+```
+elemBiblios(usuarioId, fanficId, fecha, progreso, favorito)
+	PK (usuarioId, fanficId)
+	FK (usuarioId)/Usuarios
+	FK (fanficId)/Fanfics
 ```
 
 ### 7.1.  Justificación de la estrategia de transformación de jerarquías

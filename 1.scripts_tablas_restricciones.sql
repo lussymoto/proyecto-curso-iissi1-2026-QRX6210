@@ -15,20 +15,20 @@ DROP TABLE IF EXISTS Seguimientos;
 
 -- Tabla Usuarios
 CREATE TABLE Usuarios (
-    usuario_id INT AUTO_INCREMENT,
+    usuario_id INT NOT NULL AUTO_INCREMENT,
     nombre VARCHAR(64) NOT NULL,
     email VARCHAR(64) NOT NULL,
     contrasena VARCHAR(32) NOT NULL,
     info TEXT,
-    foto VARCHAR(500),
+    foto VARCHAR(500), -- Guarda el URL de la imagen
     PRIMARY KEY (usuario_id),
-    UNIQUE (email)  --RN.02. Un mismo correo electronico no puede crear más de una cuenta.
+    UNIQUE (email)  -- RN.02. Un mismo correo electronico no puede crear más de una cuenta.
   --HAY Q HACER CONTRAINT?????????????
 );
 
 --Tabla Fanfics
 CREATE TABLE Fanfics (
-  fanfic_id INT AUTO_INCREMENT,
+  fanfic_id INT NOT NULL AUTO_INCREMENT,
   usuario_id INT NOT NULL,
   titulo VARCHAR(100) NOT NULL,
   sinopsis TEXT,
@@ -46,7 +46,7 @@ CREATE TABLE Fanfics (
 
 --Tabla Tags
 CREATE TABLE Tags(
-  tag_id INT AUTO_INCREMENT,
+  tag_id INT NOT NULL AUTO_INCREMENT,
   nombre VARCHAR(80) NOT NULL,
   tipoTag ENUM('fandom','personaje','genero','extra')
   );
@@ -55,7 +55,7 @@ CREATE TABLE Tags(
 -- Tabla FanficsTags
 -- Implementa la relación N:M entre Fanfics y Tags.
 CREATE TABLE FanficsTags(
-  fanficTag_id INT AUTO_INCREMENT,
+  fanficTag_id INT NOT NULL AUTO_INCREMENT,
   fanfic_id INT NOT NULL,
   tag_id INT NOT NULL,
   
@@ -73,7 +73,7 @@ CREATE TABLE FanficsTags(
 --Tabla Valoraciones--
 --Es una Clase Relacion q se ve como una relacion N:M --
 CREATE TABLE Valoraciones(
-  valoracion_id INT AUTO_INCREMENT,
+  valoracion_id INT NOT NULL AUTO_INCREMENT,
   fanfic_id INT NOT NULL,
   usuario_id INT NOT NULL,
   puntuacion DECIMAL(3,2) NOT NULL,
@@ -94,7 +94,7 @@ CREATE TABLE Valoraciones(
 --Es una Clase Relacion q se ve como una relacion N:M --
 
 CREATE TABLE ElemsBiblios(
-  elembiblio_id INT AUTO_INCREMENT,
+  elembiblio_id INT NOT NULL AUTO_INCREMENT,
   fanfic_id INT NOT NULL,
   usuario_id INT NOT NULL,
   fecha DATE NOT NULL,
@@ -114,7 +114,7 @@ CREATE TABLE ElemsBiblios(
 
 --Tabla Capitulos--
 CREATE TABLE Capitulos(
-  capitulo_id INT AUTO_INCREMENT,
+  capitulo_id INT NOT NULL AUTO_INCREMENT,
   fanfic_id INT NOT NULL,
   numero INT NOT NULL,
   titulo VARCHAR(80) NOT NULL,
@@ -131,7 +131,7 @@ CREATE TABLE Capitulos(
 
 --Tabla Hilos--
 CREATE TABLE Hilos(
-  hilo_id INT AUTO_INCREMENT,
+  hilo_id INT NOT NULL AUTO_INCREMENT,
   usuario_id INT NOT NULL,
   fanfic_id INT NOT NULL,
   fecha DATETIME NOT NULL,
@@ -150,7 +150,7 @@ CREATE TABLE Hilos(
 
 --Tabla Comentarios--
 CREATE TABLE Comentarios(
-  comentario_id INT AUTO_INCREMENT,
+  comentario_id INT NOT NULL AUTO_INCREMENT,
   usuario_id INT NOT NULL,
   hilo_id INT NOT NULL,
   capitulo_id NOT NULL,

@@ -9,4 +9,19 @@ BEGIN
         ON f.fanficId = v.fanficId
     GROUP BY f.fanficId, f.titulo;
 END//
+
+CREATE OR REPLACE PROCEDURE
+  pCrearFanfic(d INT, t VARCHAR(100), s TEXT, fi DATE, fa DATE, e ENUM('enProceso', 'completado', 'cancelado'))
+BEGIN
+  IF (fi IS NULL) THEN
+    SET fi = SYSDATE();
+  END IF;
+  SET fa = SYSDATE();
+  INSERT INTO Fanfics (fanficId, titulo, sinopsis, fechaInicio,
+  fechaActualizacion, estado, visitas)
+  VALUES (t, s, fi, fa, e, 0);
+END //
+
+
+    
 DELIMITER;

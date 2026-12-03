@@ -140,10 +140,10 @@ CREATE TABLE Hilos(
     hiloId INT NOT NULL AUTO_INCREMENT,
     usuarioId INT,
     fanficId INT NOT NULL,
+    contenido TEXT NOT NULL,
     fecha DATETIME NOT NULL,
     inicioCita INT, -- (Opcional) El número del caracter del contenido donde empieza la cita
     finCita INT, -- (Opcional) El número del caracter donde acaba la cita
-    texto TEXT NOT NULL,
     
     PRIMARY KEY (hiloId),
     FOREIGN KEY (fanficId) REFERENCES Fanfics(fanficId)

@@ -502,18 +502,19 @@ En este escenario de prueba, tenemos a tres usuarios: u1 (snail_snake), u2 (Sh4k
 
 ```
 Usuarios(usuarioId, nombre, email, contrasena, info, foto) 
-	PK (usuarioId) 
+	PK (usuarioId)
+	AK (nombre)
 	AK (email)
 ```
 ```
 Fanfics(fanficId, titulo, sinopsis, fechaInicio, fechaActualizacion, estado, visitas, usuarioId)
 	PK (fanficId)
 	FK (usuarioId)/Usuarios
-	
 ```
 ```
 Tags(tagId, nombre, tipoTag)
 	PK (tagId)
+	AK (nombre, tipoTag)
 ```
 ```
 FanficsTags(fanficTagId, fanficId, tagId)
@@ -532,6 +533,7 @@ Hilos(hiloId, fecha, contenido, inicioCita, finCita, texto, fanficId, usuarioId)
 Capitulos(capituloId, numero, titulo, contenido, fechaPublicacion, fanficId)
 	PK (capituloId)
 	FK (fanficId)/Fanfics
+	AK (numero, fanficId)
 ```
 ```
 Comentarios(comentarioId, fechaPublicacion, usuarioId, capituloId, hiloId, comentarioRespondidoId)
@@ -554,6 +556,7 @@ ElemBiblios(usuarioId, fanficId, fecha, progreso, favorito)
 	FK (usuarioId)/Usuarios
 	FK (fanficId)/Fanfics
 ```
+
 
 ### 7.1.  Justificación de la estrategia de transformación de jerarquías
 

@@ -501,10 +501,19 @@ En este escenario de prueba, tenemos a tres usuarios: u1 (snail_snake), u2 (Sh4k
 - Relaciones obtenidas al aplicar la transformación del modelo conceptual.
 
 ```
-Usuarios (usuarioId, nombre, email, contrasena, info, foto) 
+Usuarios(usuarioId, nombre, email, contrasena, info, foto) 
 	PK (usuarioId) 
 	AK (email)
-
+```
+```
+Fanfics(fanficId, titulo, sinopsis, fechaInicio, fechaActualizacion, estado, visitas)
+	PK (fanficId)
+	FK (usuarioId)/Usuarios
+	
+```
+```
+Tags(tagId, nombre, tipoTag)
+	PK (tagId)
 ```
 
 ### 7.1.  Justificación de la estrategia de transformación de jerarquías

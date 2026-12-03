@@ -87,7 +87,6 @@ BEGIN
 END//
 
 
-/* RN.06 y RN.05: publicar un fanfic. */
 CREATE OR REPLACE PROCEDURE
   pPublicarFanfic(f INT)
 BEGIN

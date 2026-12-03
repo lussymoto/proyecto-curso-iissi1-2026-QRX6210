@@ -524,7 +524,7 @@ FanficsTags(fanficTagId, fanficId, tagId)
 	AK (fanficId, tagId)
 ```
 ```
-Hilos(hiloId, fecha, contenido, inicioCita, finCita, texto, fanficId, usuarioId)
+Hilos(hiloId, fecha, contenido, inicioCita, finCita, fanficId, usuarioId)
 	PK (hiloID)
 	FK (fanficId)/Fanfics
 	FK (usuarioId)/Usuarios

@@ -130,7 +130,9 @@ CREATE TABLE Capitulos(
     FOREIGN KEY (fanficId)
         REFERENCES Fanfics (fanficId)
         ON DELETE CASCADE
-        ON UPDATE CASCADE
+        ON UPDATE CASCADE,
+    CHECK (CHAR_LENGTH(TRIM(contenido)) > 0),
+    CHECK (numero > 0)
 );
 
 --Tabla Hilos--

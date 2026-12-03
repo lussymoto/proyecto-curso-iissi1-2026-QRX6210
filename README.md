@@ -383,6 +383,16 @@ quiero que un usuario solo pueda valorar fanfics que no ha creado.
 - Un usuario trata de valorar un fanfic de otro usuario y el sistema se lo permite.
 - Un usuario trata de hacer una valoración de su propio fanfic y el sistema no le deja.
 
+##### R.N.08. Valorar Fanfics Ajenos
+
+Como desarrollador de la página,
+quiero que un comentario no pueda responder a más de una entidad (hilo, capítulo, comentario) a la vez.
+
+**Prueba de aceptación**
+- Un usuario no es capaz de asignar el mismo comentario a dos hilos, o a un hilo y un comentario, etc...
+- Un usuario trata de escribir un comentario asignado a sólo una entidad y puede.
+- Un usuario trata de escribir dos comentarios con el mismo texto y puede.
+
 ### 4.2. Mapa de historias de usuario (opcional)
 
 ### 4.3. Requisitos no funcionales (opcional)
@@ -424,7 +434,7 @@ para poder leer fanfics independientemente del navegador que utilice.
 
 #### 5.2.1 Diagrama de objetos UML
 
-<img width="2200" height="1431" alt="Diagramas de objetos UML" src="assets/Diagrama de objetos UML.png" />
+<img width="2200" height="1431" alt="Diagrama de objetos UML" src="assets/Diagrama de objetos UML.png" />
 
 
 #### 5.2.2 Descripción textual
@@ -481,6 +491,7 @@ En este escenario de prueba, tenemos a tres usuarios: u1 (snail_snake), u2 (Sh4k
 | R.N.05   |             |            |            |            |            |            | X           |            |
 | R.N.06   |X            | X           |            |            | X           |            |            |            |
 | R.N.07   |X            | X           | X           |            |            |            |            |            |
+| R.N.08   |            |            |            | X           |            |            | X           | X           |
 
 
 -- fin entregable 2 --

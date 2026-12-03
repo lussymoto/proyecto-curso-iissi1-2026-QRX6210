@@ -159,7 +159,7 @@ CREATE TABLE Comentarios(
     hiloId INT,
     capituloId INT,
     comentarioRespondidoId INT,
-    contenido TEXT,
+    contenido TEXT NOT NULL,
     fechaPublicacion DATETIME NOT NULL,
   
     PRIMARY KEY (comentarioId),
@@ -175,6 +175,8 @@ CREATE TABLE Comentarios(
     FOREIGN KEY (comentarioRespondidoId) REFERENCES Comentarios(comentarioId)
         ON DELETE CASCADE
         ON UPDATE CASCADE
+
+    CHECK ((hiloId IS NOT NULL) + (capituloId IS NOT NULL) + (comentarioRespondidoId IS NOT NULL) = 1), -- Solo puede ser no nulo uno de los tres
 );
   
 --Tabla Seguimientos--

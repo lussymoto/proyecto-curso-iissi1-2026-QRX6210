@@ -516,6 +516,13 @@ Tags(tagId, nombre, tipoTag)
 	PK (tagId)
 ```
 ```
+FanficsTags(fanficTagId, fanficId, tagId)
+	PK (fanficTagId)
+	FK (fanficId)/Fanfics
+	FK (tagId)/Tags
+	AK (fanficId, tagId)
+```
+```
 Hilos(hiloId, fecha, contenido, inicioCita, finCita, texto, fanficId, usuarioId)
 	PK (hiloID)
 	FK (fanficId)/Fanfics

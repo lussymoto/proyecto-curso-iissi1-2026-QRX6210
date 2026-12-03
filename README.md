@@ -506,7 +506,7 @@ Usuarios(usuarioId, nombre, email, contrasena, info, foto) 
 	AK (email)
 ```
 ```
-Fanfics(fanficId, titulo, sinopsis, fechaInicio, fechaActualizacion, estado, visitas)
+Fanfics(fanficId, titulo, sinopsis, fechaInicio, fechaActualizacion, estado, visitas, usuarioId)
 	PK (fanficId)
 	FK (usuarioId)/Usuarios
 	
@@ -514,6 +514,29 @@ Fanfics(fanficId, titulo, sinopsis, fechaInicio, fechaActualizacion, estado, vis
 ```
 Tags(tagId, nombre, tipoTag)
 	PK (tagId)
+```
+```
+Hilos(hiloId, fecha, contenido, inicioCita, finCita, texto, fanficId, usuarioId)
+	PK (hiloID)
+	FK (fanficId)/Fanfics
+	FK (usuarioId)/Usuarios
+```
+```
+Capitulos(capituloId, numero, titulo, contenido, fechaPublicacion, fanficId)
+	PK (capituloId)
+	FK (fanficId)/Fanfics
+```
+```
+Comentarios(comentarioId, fechaPublicacion, usuarioId, capituloId, hiloId, comentarioRespondidoId)
+	PK (comentarioId)
+	FK (usuarioId)/Usuarios
+	FK (capituloId)/Capitulos
+    FK (hiloId)/Hilos
+    FK (comentarioRespondidoId)/Comentarios
+```
+
+```
+
 ```
 
 ### 7.1.  Justificación de la estrategia de transformación de jerarquías

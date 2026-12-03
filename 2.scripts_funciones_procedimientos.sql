@@ -10,102 +10,31 @@ BEGIN
         ON f.fanficId = v.fanficId
     GROUP BY f.fanficId, f.titulo;
 END//
-/* 1. FUNCIONES */
 
-/* RN.07: comprobar si un usuario puede valorar un fanfic. */
-CREATE OR REPLACE FUNCTION
-  fPuedeValorar(u INT, f INT)
-RETURNS INT
+CREATE OR REPLACE PROCEDURE
+  pCrearFanfic(u INT, t VARCHAR(200), s TEXT,  e ENUM('enProceso', 'completado'))
 BEGIN
-    DECLARE propietario INT;
+    INSERT INTO Fanfics(titulo, sinopsis, estado,
+                       visitas, fechaInicio, fechaActualizacion)
+    VALUES(t, s, e, 0, SYSDATE(), SYSDATE());
 
-    SELECT idUsuario INTO propietario
-    FROM Fanfic
-    WHERE idFanfic = f;
-
-    IF (propietario IS NULL) THEN
-        RETURN 0;
-    ELSE
-        IF (propietario = u) THEN
-            RETURN 0;
-        ELSE
-            RETURN 1;
-        END IF;
-    END IF;
+    SELECT 'Fanfic creado correctamente' AS mensaje;
 END//
 
-
-/* RN.04: comprobar si un usuario puede borrar un fanfic. */
-CREATE OR REPLACE FUNCTION
-  fPuedeBorrarFanfic(u INT, f INT)
-RETURNS INT
+CREATE OR REPLACE PROCEDURE
+  pBorrarFanfic(IN u INT, IN f INT)
 BEGIN
-    DECLARE propietario INT;
-    DECLARE cantidad INT;
-
-    SELECT idUsuario INTO propietario
-    FROM Fanfic
-    WHERE idFanfic = f;
-
-    SELECT COUNT(*) INTO cantidad
-    FROM ElemBiblio
-    WHERE idFanfic = f
-      AND idUsuario <> u;
-
-    IF (propietario = u AND cantidad = 0) THEN
-        RETURN 1;
-    ELSE
-        RETURN 0;
-    END IF;
+    DELETE FROM Fanfics WHERE fanficId = f;
+    SELECT 'Fanfic borrado' AS mensaje;
 END//
 
-
-/* RN.06 y RN.05: comprobar si un fanfic puede publicarse. */
-CREATE OR REPLACE FUNCTION
-  fPuedePublicar(f INT)
-RETURNS INT
-BEGIN
-    DECLARE tituloFanfic VARCHAR(200);
-    DECLARE cantidadTags INT;
-    DECLARE cantidadCapitulos INT;
-
-    SELECT titulo INTO tituloFanfic
-    FROM Fanfic
-    WHERE idFanfic = f;
-
-    SELECT COUNT(*) INTO cantidadTags
-    FROM FanficTag, Tag
-    WHERE FanficTag.idTag = Tag.idTag
-      AND FanficTag.idFanfic = f
-      AND Tag.tipoTag = 'fandom';
-
-    SELECT COUNT(*) INTO cantidadCapitulos
-    FROM Capitulo
-    WHERE idFanfic = f
-      AND contenido IS NOT NULL
-      AND contenido <> '';
-
-    IF (tituloFanfic IS NOT NULL
-        AND tituloFanfic <> ''
-        AND cantidadTags >= 1
-        AND cantidadCapitulos >= 1) THEN
-        RETURN 1;
-    ELSE
-        RETURN 0;
-    END IF;
-END//
-
-
-/* 2. PROCEDIMIENTOS */
-
-/* RN.02: crear un usuario. */
 CREATE OR REPLACE PROCEDURE
   pCrearUsuario(n VARCHAR(100), e VARCHAR(150), c VARCHAR(100))
 BEGIN
     DECLARE cantidad INT;
 
     SELECT COUNT(*) INTO cantidad
-    FROM Usuario
+    FROM Usuarios
     WHERE email = e;
 
     IF (cantidad > 0) THEN
@@ -118,20 +47,6 @@ BEGIN
     END IF;
 END//
 
-
-/* Crear un fanfic. */
-CREATE OR REPLACE PROCEDURE
-  pCrearFanfic(u INT, t VARCHAR(200), s TEXT,  e ENUM('enProceso', 'completado'))
-BEGIN
-    INSERT INTO Fanfic(titulo, sinopsis, estado,
-                       visitas, fechaInicio, fechaActualizacion)
-    VALUES(t, s, e, 0, SYSDATE(), SYSDATE());
-
-    SELECT 'Fanfic creado correctamente' AS mensaje;
-END//
-
-
-/* RN.03: añadir un capítulo. */
 CREATE OR REPLACE PROCEDURE
   pAnadirCapitulo(f INT, n INT, t VARCHAR(200), c TEXT)
 BEGIN
@@ -155,9 +70,7 @@ BEGIN
         SELECT 'El numero del capitulo no es correcto' AS mensaje;
     END IF;
 END//
-
-
-/* RN.05: editar un capítulo. */
+  
 CREATE OR REPLACE PROCEDURE
   pEditarCapitulo(c INT, t VARCHAR(200), co TEXT)
 BEGIN
@@ -191,7 +104,6 @@ BEGIN
 END//
 
 
-/* RN.07: valorar un fanfic. */
 CREATE OR REPLACE PROCEDURE
   pValorarFanfic(u INT, f INT, p DECIMAL(2,1), t TEXT)
 BEGIN
@@ -205,30 +117,16 @@ BEGIN
     END IF;
 END//
 
-
-/* Guardar un fanfic en la biblioteca. */
 CREATE OR REPLACE PROCEDURE
-  pGuardarBiblioteca(u INT, f INT, fav INT)
+  pGuardarBiblioteca(u INT, f INT, fav BOOLEAN)
 BEGIN
-    INSERT INTO ElemBiblio(idUsuario, idFanfic, fecha, progreso, favorito)
+    INSERT INTO ElemBiblios(idUsuario, idFanfic, fecha, progreso, favorito)
     VALUES(u, f, SYSDATE(), 'sinEmpezar', fav);
 
     SELECT 'Fanfic guardado en la biblioteca' AS mensaje;
 END//
 
 
-/* RN.04: borrar un fanfic. */
-CREATE OR REPLACE PROCEDURE
-  pBorrarFanfic(u INT, f INT)
-BEGIN
-    IF (fPuedeBorrarFanfic(u, f) = 1) THEN
-        DELETE FROM Fanfic
-        WHERE idFanfic = f;
 
-        SELECT 'Fanfic borrado' AS mensaje;
-    ELSE
-        SELECT 'No puedes borrar este fanfic' AS mensaje;
-    END IF;
-END//
 
 DELIMITER ;

@@ -1,6 +1,6 @@
 ----------VAMOS A CREAR TABLAS YUPI---------
 
---Borramos las tablas si ya existían
+--Borramos las tablas si ya existen
 
 DROP TABLE IF EXISTS Usuarios;
 DROP TABLE IF EXISTS Fanfics;
@@ -29,7 +29,7 @@ CREATE TABLE Usuarios (
 --Tabla Fanfics
 CREATE TABLE Fanfics (
   fanfic_id INT NOT NULL AUTO_INCREMENT,
-  usuario_id INT NOT NULL,
+  usuario_id INT,
   titulo VARCHAR(100) NOT NULL,
   sinopsis TEXT,
   fecha_inicio DATE NOT NULL,
@@ -40,16 +40,16 @@ CREATE TABLE Fanfics (
   PRIMARY KEY (fanfic_id),
   FOREIGN KEY (usuario_id)
       REFERENCES Usuarios (usuario_id)
-      ON DELETE SET NULL,
-      ON UPDATE CASCADE,
-    );
+      ON DELETE SET NULL
+      ON UPDATE CASCADE
+);
 
 --Tabla Tags
 CREATE TABLE Tags(
   tag_id INT NOT NULL AUTO_INCREMENT,
   nombre VARCHAR(80) NOT NULL,
   tipoTag ENUM('fandom','personaje','genero','extra')
-  );
+);
 
 
 -- Tabla FanficsTags
@@ -132,26 +132,26 @@ CREATE TABLE Capitulos(
 --Tabla Hilos--
 CREATE TABLE Hilos(
   hilo_id INT NOT NULL AUTO_INCREMENT,
-  usuario_id INT NOT NULL,
+  usuario_id INT,
   fanfic_id INT NOT NULL,
   fecha DATETIME NOT NULL,
   contenido TEXT NOT NULL,
-  inicioCita ??????
-  finCita ?????
+  inicioCita INT, -- (Opcional) El número del caracter del contenido donde empieza la cita
+  finCita INT, -- (Opcional) El número del caracter donde acaba la cita
   texto TEXT,
   PRIMARY KEY (hilo_id),
     FOREIGN KEY (fanficId) REFERENCES Fanfics(fanfic_id)
-        ON DELETE ??
-        ON UPDATE 
+        ON DELETE CASCADE -- Aunque esto no debería ocurrir nunca porque no se puede borrar un fanfic que esté en la biblioteca de alguien.
+        ON UPDATE CASCADE,
     FOREIGN KEY (usuarioId) REFERENCES Usuarios(id)
-        ON DELETE 
-        ON UPDATE ??
+        ON DELETE SET NULL
+        ON UPDATE CASCADE
 );
 
 --Tabla Comentarios--
 CREATE TABLE Comentarios(
   comentario_id INT NOT NULL AUTO_INCREMENT,
-  usuario_id INT NOT NULL,
+  usuario_id INT,
   hilo_id INT NOT NULL,
   capitulo_id NOT NULL,
   comentarioRespondido_id NOT NULL,
@@ -160,16 +160,16 @@ CREATE TABLE Comentarios(
   
   PRIMARY KEY (comentario_id),
     FOREIGN KEY (usuario_id) REFERENCES Usuarios(usuario_id)
-        ON DELETE CASCADE
+        ON DELETE SET NULL
         ON UPDATE CASCADE,
     FOREIGN KEY (capitulo_id) REFERENCES Capitulos(capitulo_id)
         ON DELETE CASCADE
         ON UPDATE CASCADE,
     FOREIGN KEY (hilo_id) REFERENCES Hilos(hilo_id)
-        ON DELETE CASCADE????
+        ON DELETE CASCADE
         ON UPDATE CASCADE,
     FOREIGN KEY (comentarioRespondidoId) REFERENCES Comentarios(comentario_id)
-        ON DELETE SET NULL
+        ON DELETE CASCADE
         ON UPDATE CASCADE
 );
   

@@ -549,7 +549,7 @@ Valoraciones(usuarioId, fanficId, puntuacion, texto, fecha)
 	FK (fanficId)/Fanfics
 ```
 ```
-elemBiblios(usuarioId, fanficId, fecha, progreso, favorito)
+ElemBiblios(usuarioId, fanficId, fecha, progreso, favorito)
 	PK (usuarioId, fanficId)
 	FK (usuarioId)/Usuarios
 	FK (fanficId)/Fanfics

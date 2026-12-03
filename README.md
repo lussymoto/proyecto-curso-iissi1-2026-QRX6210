@@ -500,6 +500,13 @@ En este escenario de prueba, tenemos a tres usuarios: u1 (snail_snake), u2 (Sh4k
 
 - Relaciones obtenidas al aplicar la transformación del modelo conceptual.
 
+```
+Usuarios (usuarioId, nombre, email, contrasena, info, foto) 
+	PK (usuarioId) 
+	AK (email)
+
+```
+
 ### 7.1.  Justificación de la estrategia de transformación de jerarquías
 
 - si se identificaron jerarquías en el MC.

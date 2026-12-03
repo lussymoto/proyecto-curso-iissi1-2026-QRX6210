@@ -152,6 +152,8 @@ CREATE TABLE Hilos(
     FOREIGN KEY (usuarioId) REFERENCES Usuarios(usuarioId)
         ON DELETE SET NULL
         ON UPDATE CASCADE
+
+    CHECK (inicioCita < finCita)
 );
 
 --Tabla Comentarios--

@@ -4,8 +4,8 @@ CREATE OR REPLACE PROCEDURE
 BEGIN
     SELECT f.fanficId, f.titulo,
            AVG(v.puntuacion) AS valoracionMedia
-    FROM Fanfic f
-    LEFT JOIN Valoracion v
+    FROM Fanfics f
+    LEFT JOIN Valoraciones v
         ON f.fanficId = v.fanficId
     GROUP BY f.fanficId, f.titulo;
 END//

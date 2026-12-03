@@ -10,25 +10,6 @@ BEGIN
         ON f.fanficId = v.fanficId
     GROUP BY f.fanficId, f.titulo;
 END//
-
-CREATE OR REPLACE PROCEDURE
-  pCrearFanfic(d INT, t VARCHAR(100), s TEXT, fi DATE, fa DATE, e ENUM('enProceso', 'completado', 'cancelado'))
-BEGIN
-  IF (fi IS NULL) THEN
-    SET fi = SYSDATE();
-  END IF;
-  SET fa = SYSDATE();
-  INSERT INTO Fanfics (fanficId, titulo, sinopsis, fechaInicio,
-  fechaActualizacion, estado, visitas)
-  VALUES (t, s, fi, fa, e, 0);
-END //
-
-
-    
-DELIMITER;
-
-
-
 /* 1. FUNCIONES */
 
 /* RN.07: comprobar si un usuario puede valorar un fanfic. */
@@ -140,11 +121,11 @@ END//
 
 /* Crear un fanfic. */
 CREATE OR REPLACE PROCEDURE
-  pCrearFanfic(u INT, t VARCHAR(200), s TEXT)
+  pCrearFanfic(u INT, t VARCHAR(200), s TEXT,  e ENUM('enProceso', 'completado'))
 BEGIN
-    INSERT INTO Fanfic(idUsuario, titulo, sinopsis, estado,
+    INSERT INTO Fanfic(titulo, sinopsis, estado,
                        visitas, fechaInicio, fechaActualizacion)
-    VALUES(u, t, s, 'enProceso', 0, SYSDATE(), SYSDATE());
+    VALUES(t, s, e, 0, SYSDATE(), SYSDATE());
 
     SELECT 'Fanfic creado correctamente' AS mensaje;
 END//

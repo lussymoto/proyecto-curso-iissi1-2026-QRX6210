@@ -545,14 +545,14 @@ Comentarios(comentarioId, fechaPublicacion, usuarioId, capituloId, hiloId, comen
 ```
 
 ```
-Valoraciones(usuarioId, fanficId, puntuacion, texto, fecha)
-	PK (usuarioId, fanficId)
+Valoraciones(valoracionId, usuarioId, fanficId, puntuacion, texto, fecha)
+	PK (valoracionId)
 	FK (usuarioId)/Usuarios
 	FK (fanficId)/Fanfics
 ```
 ```
-ElemBiblios(usuarioId, fanficId, fecha, progreso, favorito)
-	PK (usuarioId, fanficId)
+ElemBiblios(elemBiblioId, usuarioId, fanficId, fecha, progreso, favorito)
+	PK (elemBiblioId)
 	FK (usuarioId)/Usuarios
 	FK (fanficId)/Fanfics
 ```

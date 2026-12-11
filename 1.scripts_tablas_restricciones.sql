@@ -24,7 +24,7 @@ CREATE TABLE Usuarios (
     foto VARCHAR(500), -- Guarda el URL de la imagen
     PRIMARY KEY (usuarioId),
     UNIQUE (email)  -- RN.02. Un mismo correo electronico no puede crear más de una cuenta.
-  --HAY Q HACER CONTRAINT?????????????
+  
 );
 
 --Tabla Fanfics
@@ -49,7 +49,7 @@ CREATE TABLE Fanfics (
 CREATE TABLE Tags(
     tagId INT NOT NULL AUTO_INCREMENT,
     nombre VARCHAR(80) NOT NULL,
-    tipoTag ENUM('fandom','personaje','genero','extra')
+    tipoTag ENUM('fandom','personaje','genero','extra'),
     
     PRIMARY KEY (tagId)
 );
@@ -68,7 +68,7 @@ CREATE TABLE FanficsTags(
 
   
   FOREIGN KEY (tagId)
-      REFERENCES Tags (tagId)
+      REFERENCES Tags (tagId),
 
   UNIQUE (fanficId, tagId)
   );
@@ -151,7 +151,7 @@ CREATE TABLE Hilos(
         ON UPDATE CASCADE,
     FOREIGN KEY (usuarioId) REFERENCES Usuarios(usuarioId)
         ON DELETE SET NULL
-        ON UPDATE CASCADE
+        ON UPDATE CASCADE,
 
     CHECK (inicioCita < finCita)
 );
@@ -178,7 +178,7 @@ CREATE TABLE Comentarios(
         ON UPDATE CASCADE,
     FOREIGN KEY (comentarioRespondidoId) REFERENCES Comentarios(comentarioId)
         ON DELETE CASCADE
-        ON UPDATE CASCADE
+        ON UPDATE CASCADE,
 
     CHECK ((hiloId IS NOT NULL) + (capituloId IS NOT NULL) + (comentarioRespondidoId IS NOT NULL) = 1), -- Solo puede ser no nulo uno de los tres
 );

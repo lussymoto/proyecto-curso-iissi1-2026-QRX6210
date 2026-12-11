@@ -82,7 +82,7 @@ END//
 CREATE OR REPLACE PROCEDURE
   GuardarBiblioteca(u INT, f INT, fav BOOLEAN)
 BEGIN
-    INSERT INTO ElemBiblios(idUsuario, idFanfic, fecha, estado, favorito)
+    INSERT INTO ElemBiblios(idUsuario, idFanfic, fecha, progreso, favorito)
     VALUES(u, f, SYSDATE(), p , fav);
 
     SELECT 'Fanfic guardado en la biblioteca' AS mensaje;

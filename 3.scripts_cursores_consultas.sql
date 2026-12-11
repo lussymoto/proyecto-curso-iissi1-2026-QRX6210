@@ -110,23 +110,60 @@ ORDER BY notaMedia DESC;
 -- R.F.09. Consultar Tags de un Fanfic
 -- Lista todos los tags de un fanfic agrupados/ordenados por el tipo de tag.
 -- -----------------------------------------------------------------------------
+SET @fanficId = 1;
 
+SELECT t.tipoTag, t.nombre AS nombreTag
+FROM Tags t
+JOIN FanficsTags ft ON t.tagId = ft.tagId
+WHERE ft.fanficId = @fanficId
+ORDER BY t.tipoTag ASC, t.nombre ASC;
 
 
 -- -----------------------------------------------------------------------------
 -- R.F.10. Consultar Tags más populares de un Fandom
 -- Tags no-fandom más repetidos en un fandom que superen un número mínimo de fanfics.
 -- -----------------------------------------------------------------------------
+SET @nombreFandom = 'Bad guys';
+SET @minimo = 2;
 
+SELECT t.nombre AS tag, COUNT(*) AS totalApariciones
+FROM Tags t
+JOIN FanficsTags ft ON t.tagId = ft.tagId
+WHERE ft.fanficId IN (
+    SELECT ft2.fanficId
+    FROM FanficsTags ft2
+    JOIN Tags t2 ON ft2.tagId = t2.tagId
+    WHERE t2.tipoTag = 'fandom' AND t2.nombre = @nombreFandom
+)
+AND t.tipoTag <> 'fandom'
+GROUP BY t.tagId, t.nombre
+HAVING COUNT(*) >= @minimo
+ORDER BY totalApariciones DESC;
 
 
 -- -----------------------------------------------------------------------------
 -- R.F.11. Consultar Hilos de un fanfic
 -- Muestra los hilos de un fanfic ordenados descendentemente por total de respuestas.
 -- -----------------------------------------------------------------------------
+SET @fanficId = 1;
+
+SELECT h.hiloId, h.contenido, h.fecha, u.nombre AS autor, COUNT(c.comentarioId) AS numRespuestas
+FROM Hilos h
+JOIN Usuarios u ON h.usuarioId = u.usuarioId
+LEFT JOIN Comentarios c ON h.hiloId = c.hiloId
+WHERE h.fanficId = @fanficId
+GROUP BY h.hiloId, h.contenido, h.fecha, u.nombre
+ORDER BY numRespuestas DESC;
 
 
 -- -----------------------------------------------------------------------------
 -- R.F.12. Consultar Hilos de un Usuario
 -- Muestra los hilos creados por un usuario y el fanfic al que hacen referencia.
 -- -----------------------------------------------------------------------------
+SET @usuarioId = 1;
+
+SELECT h.hiloId, f.titulo AS fanficRelacionado, h.contenido, h.fecha
+FROM Hilos h
+JOIN Fanfics f ON h.fanficId = f.fanficId
+WHERE h.usuarioId = @usuarioId
+ORDER BY h.fecha DESC;

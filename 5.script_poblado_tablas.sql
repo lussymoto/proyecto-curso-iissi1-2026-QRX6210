@@ -82,3 +82,33 @@ INSERT INTO Hilos (usuarioId, fanficId, contenido, fecha, inicioCita, finCita) V
   -- id=5. Yuri sobre f3, con cita
   (1, 3, 'Estoy pensando en escribir otro fanfic similar, depende del apoyo que reciba este.', '2026-10-01 12:00:00', 4, 30);
 
+INSERT INTO Comentarios (usuarioId, hiloId, capituloId, comentarioRespondidoId, contenido, fechaPublicacion) VALUES
+  -- Comentarios en capítulos
+  -- id=1. Vegeta777 en el capítulo 1 (f1)
+  (2, NULL, 1, NULL, 'Me ha encantado el arranque, ¡quiero más!', '2026-09-02 08:00:00'),
+  -- id=2. Finn en el capítulo 1 (f1)
+  (5, NULL, 1, NULL, 'Necesito más sobre la mecánica de estas dos.', '2026-09-03 17:45:00'),
+  -- id=3. Sin autor (usuario borrado) en el capítulo 1 (f1)
+  (NULL, NULL, 1, NULL, 'Le falta drama.', '2026-09-04 11:20:00'),
+  -- id=4. Tuxx en el capítulo 2 (f2, capítulo 2)
+  (3, NULL, 2, NULL, 'Todoroki me recuerda a mí en mi primer trabajo, yo también me llevaba así con mi jefe y ahora es mi marido jajaja.', '2026-09-06 19:10:00'),
+  -- id=5. Troll en el capítulo 4 (f3, capítulo 4)
+  (4, NULL, 4, NULL, 'Primero.', '2026-09-11 07:30:00'),
+  -- Comentarios en hilos
+  -- id=6. Vegeta777 en el hilo 1
+  (2, 1, NULL, NULL, 'Gracias por el apoyo, Yuri. Me alegra que te guste.', '2026-09-13 20:00:00'),
+  -- id=7. Tuxx en el hilo 2
+  (3, 2, NULL, NULL, 'Real, necesitamos que las lesbianas vuelvan YA.', '2026-09-14 12:00:00'),
+  -- id=8. Finn en el hilo 2
+  (5, 2, NULL, NULL, 'Ojalá lo actualice pronto.', '2026-09-14 13:30:00'),
+  -- Respuestas a otros comentarios
+  -- id=9. Yuri responde al comentario 6 (que a su vez está en el hilo 1)
+  (1, NULL, NULL, 6, 'De nada, ¡sigo esperando tu siguiente capítulo!', '2026-09-13 21:15:00'),
+  -- id=10. Vegeta777 responde al comentario 9 (respuesta a una respuesta)
+  (2, NULL, NULL, 9, 'Prometido, lo subo este fin de semana.', '2026-09-13 22:00:00'),
+  -- id=11. Yuri responde al comentario 1 (que está en un capítulo)
+  (1, NULL, NULL, 1, 'Muchas gracias, Vegeta. Ahora mismo estoy escribiendo el siguiente capítulo.', '2026-09-02 10:00:00'),
+  -- id=12. Troll responde al comentario 7 (que está en el hilo 2)
+  (4, NULL, NULL, 7, 'No sé cómo vivía antes de leer este fanfic, necesitamos la continuación', '2026-09-14 14:00:00');
+
+

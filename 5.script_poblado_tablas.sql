@@ -23,3 +23,20 @@ INSERT INTO Fanfics (usuarioId, titulo, sinopsis, fechaInicio, fechaActualizacio
   -- id=6. Sin autor (su autor borró la cuenta: usuarioId NULL), 1 capítulo
   (NULL, 'Alfa en secreto', 'De día, es un chico normal con una vida normal, de noche esconde un gran secreto, es el mayor furro de su ciudad.', '2026-08-15', NULL, 'completado', 42);
 
+INSERT INTO Tags (nombre, tipoTag) VALUES
+  -- Fandoms
+  ('Green yuri', 'fandom'),        -- id=1
+  ('Minecraft', 'fandom'),          -- id=2
+  ('My hero academia', 'fandom'),   -- id=3
+  -- Personajes
+  ('Ladybug', 'personaje'),    -- id=4
+  ('Mitsuki Koga', 'personaje'),       -- id=5
+  -- Géneros
+  ('comedia', 'genero'),         -- id=6
+  ('drama', 'genero'),           -- id=7
+  ('romance', 'genero'),         -- id=8
+  -- Extras
+  ('girls love', 'extra'),         -- id=9
+  ('slow burn', 'extra'),        -- id=10
+  -- Tag que ningún fanfic usa (prueba de R.F.04 con resultado vacío)
+  ('girls love', 'genero');        -- id=11

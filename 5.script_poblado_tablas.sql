@@ -26,10 +26,10 @@ INSERT INTO Fanfics (usuarioId, titulo, sinopsis, fechaInicio, fechaActualizacio
 INSERT INTO Tags (nombre, tipoTag) VALUES
   -- Fandoms
   ('Green yuri', 'fandom'),        -- id=1
-  ('Minecraft', 'fandom'),          -- id=2
+  ('Sistemas Operativos', 'fandom'),          -- id=2
   ('My hero academia', 'fandom'),   -- id=3
   -- Personajes
-  ('Ladybug', 'personaje'),    -- id=4
+  ('Bakugo Katsuki', 'personaje'),    -- id=4
   ('Mitsuki Koga', 'personaje'),       -- id=5
   -- Géneros
   ('comedia', 'genero'),         -- id=6
@@ -39,4 +39,18 @@ INSERT INTO Tags (nombre, tipoTag) VALUES
   ('girls love', 'extra'),         -- id=9
   ('slow burn', 'extra'),        -- id=10
   -- Tag que ningún fanfic usa (prueba de R.F.04 con resultado vacío)
-  ('hetero', 'genero');        -- id=11
+  ('terror', 'genero');        -- id=11
+
+INSERT INTO FanficsTags (fanficId, tagId) VALUES
+  -- f1: My hero academia, romance, girls love
+  (1, 3), (1, 8), (2, 9)
+  -- f2: My Hero Academia, drama, romance
+  (2, 3), (2, 7), (2, 8) 
+  -- f3: Green yuri, Mitsuki Koga, romance, slow burn
+  (3, 1), (3, 5), (3, 8), (1, 10)
+  -- f4: Sistemas Operativos, comedia, drama, romance
+  (4, 2), (4, 6), (4, 7), (4, 8)
+  -- f5: solo el fandom Sistemas Operativos
+  (5, 2)
+  -- f6: My hero academia, Bakugo Katsuki, drama
+  (6, 3), (6, 4), (6, 7)

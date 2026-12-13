@@ -54,3 +54,19 @@ INSERT INTO FanficsTags (fanficId, tagId) VALUES
   (5, 2)
   -- f6: My hero academia, Bakugo Katsuki, drama
   (6, 3), (6, 4), (6, 7)
+
+INSERT INTO Capitulos (fanficId, numero, titulo, contenido, fechaPublicacion) VALUES
+  -- id=1. f1, capítulo 1
+  (1, 1, 'Conociéndote', 'Ochako miró por su ventana, allí estaba su nueva vecina, sintió algo extraño que no sabía describir, y decidió que debía conocerla.', '2026-09-01'),
+  -- id=2 y id=3. f2, capítulos 1 y 2 (el capítulo id=3 no tiene comentarios: prueba de R.F.01 con resultado vacío)
+  (2, 1, 'Entre arcos y columnas', 'Todoroki se acababa de graduar como arquitecto e iba de camino a un puesto de trabajo que un amigo le recomendó, a conocer a su jefe.', '2026-09-05'),
+  (2, 2, 'Los ladrillos rotos', 'La primera impresión que se llevó Todoroki de su jefe fue bastante mala, solo llevaba un día trabajando y ya habían discutido.', '2026-09-12'),
+  -- id=4, id=5 e id=6. f3, capítulos 1, 2 y 3
+  (3, 1, 'Unidas por un hilo', 'Mitsuki y Aya se conocían desde que eran pequeñas, y siempre habían estado la una al lado de la otra.', '2026-09-10'),
+  (3, 2, 'Lo que me dice el corazón', 'Mitsuki agarró la mano de su mejor amiga, pero se sentía extraño, esta vez era distinto.', '2026-09-17'),
+  (3, 3, 'La melodía que nos une', 'Ambas escuchaban aquel album que descubrieron hace años juntas, pero esta vez, la distacia se acortaba con cada nota.', '2026-09-24'),
+  -- id=7. f4, capítulo 1
+  (4, 1, 'Cortocircuitos', 'Entré a clase el primer dia y me senté al lado de un chico que estaba usando windows, que ingenuo.', '2026-09-20'),
+  -- id=8. f6, capítulo 1
+  (6, 1, 'Disfraces', 'Bakugo se encontraba en una situación complicada, sus amigos le picaban diciendole que nunca le había gustado ninguna chica, pero él sólo pensaba en sus amigos furros, en secreto.', '2026-08-15');
+

@@ -111,4 +111,22 @@ INSERT INTO Comentarios (usuarioId, hiloId, capituloId, comentarioRespondidoId, 
   -- id=12. Troll responde al comentario 7 (que está en el hilo 2)
   (4, NULL, NULL, 7, 'No sé cómo vivía antes de leer este fanfic, necesitamos la continuación', '2026-09-14 14:00:00');
 
+INSERT INTO Valoraciones (fanficId, usuarioId, puntuacion, texto, fecha) VALUES
+  -- f1 (autora: Yuri)
+  (1, 2, 8.5, 'Muy buen desarrollo de personaje', '2026-09-03'),
+  (1, 3, 7.0, NULL, '2026-09-04'),
+  (1, 5, 10.0, 'El mejor fanfic de togachako que he leído en mi vida.', '2026-09-05'),
+  -- f2 (autor: Vegeta777)
+  (2, 3, 7.8, 'Muy creativo.', '2026-09-14'),
+  (2, 1, 8.0, NULL, '2026-09-15'),
+  -- f3 (autora: Yuri)
+  (3, 4, 9.5, 'Es maravilloso.', '2026-09-25'),
+  (3, 5, 10.0, 'Una obra maestra.', '2026-09-26'),
+  -- f4 (autor: Tuxx)
+  (4, 2, 4.0, 'Se queda a medias, una pena que esté cancelado.', '2026-10-03'),
+  -- f6 (sin autor)
+  (6, 2, 5.5, NULL, '2026-09-30'),
+  (6, 1, 7.5, 'Entretenido para ser anónimo.', '2026-10-01');
+  -- f5 (autor: Tuxx) no tiene valoraciones: su nota media es NULL (prueba de R.F.08)
+
 

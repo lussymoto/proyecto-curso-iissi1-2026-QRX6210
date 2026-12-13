@@ -145,4 +145,11 @@ INSERT INTO ElemBiblios (fanficId, usuarioId, fecha, progreso, favorito) VALUES
   (4, 5, '2026-10-02', 'sinEmpezar', FALSE);
   -- Troll (usuario 4) no tiene nada en su biblioteca (prueba de R.F.06 y R.F.07 con resultado vacío)
 
+INSERT INTO Seguimientos (seguidorId, seguidoId) VALUES
+  (1, 2),  -- Yuri sigue a Vegeta777
+  (1, 3),  -- Yuri sigue a Tuxx
+  (3, 1),  -- Tuxx sigue a Yuri
+  (5, 1),  -- Finn sigue a Yuri
+  (5, 2);  -- Finn sigue a Vegeta777
+  -- Troll (usuario 4) no sigue a nadie (prueba de R.F.02 con resultado vacío)
 

@@ -129,4 +129,20 @@ INSERT INTO Valoraciones (fanficId, usuarioId, puntuacion, texto, fecha) VALUES
   (6, 1, 7.5, 'Entretenido para ser anónimo.', '2026-10-01');
   -- f5 (autor: Tuxx) no tiene valoraciones: su nota media es NULL (prueba de R.F.08)
 
+INSERT INTO ElemBiblios (fanficId, usuarioId, fecha, progreso, favorito) VALUES
+  -- Biblioteca de Yuri (usuario 1): leyendo (favorito), leído, sin empezar
+  (2, 1, '2026-09-13', 'leyendo', TRUE),
+  (4, 1, '2026-09-28', 'leido', FALSE),
+  (5, 1, '2026-10-05', 'sinEmpezar', FALSE),
+  -- Biblioteca de Vegeta777 (usuario 2): leyendo f1 y f4
+  (1, 2, '2026-09-02', 'leyendo', FALSE),
+  (4, 2, '2026-09-21', 'leyendo', TRUE),
+  -- Biblioteca de Tuxx (usuario 3): leído f2 (favorito), leyendo f1
+  (2, 3, '2026-09-06', 'leido', TRUE),
+  (1, 3, '2026-09-04', 'leyendo', FALSE),
+  -- Biblioteca de Finn (usuario 5): leído f1 (favorito), sin empezar f4
+  (1, 5, '2026-09-03', 'leido', TRUE),
+  (4, 5, '2026-10-02', 'sinEmpezar', FALSE);
+  -- Troll (usuario 4) no tiene nada en su biblioteca (prueba de R.F.06 y R.F.07 con resultado vacío)
+
 

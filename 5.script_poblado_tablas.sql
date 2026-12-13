@@ -39,4 +39,4 @@ INSERT INTO Tags (nombre, tipoTag) VALUES
   ('girls love', 'extra'),         -- id=9
   ('slow burn', 'extra'),        -- id=10
   -- Tag que ningún fanfic usa (prueba de R.F.04 con resultado vacío)
-  ('girls love', 'genero');        -- id=11
+  ('hetero', 'genero');        -- id=11

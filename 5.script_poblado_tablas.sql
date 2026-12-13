@@ -7,7 +7,7 @@ INSERT INTO Usuarios (nombre, email, contraseña, info, foto) VALUES
   ('Tuxx', 'archlinux@gmail.com', 'camb1ate4LinuX', NULL, 'https://github.com/lussymoto/proyecto-curso-iissi1-2026-QRX6210/blob/main/assets/archpfp.jpg?raw=true')
   --Usuarios sin foto ni info
   ('Troll', 'troll999@gmail.com', 'C0nTr4S3ñ4', NULL, NULL)
-  ('Finn', 'finn@gmail.com', 'elF1n4l', NULL, NULL)
+  ('Finn', 'finn@gmail.com', 'elF1n4l', NULL, NULL);
 
 INSERT INTO Fanfics (usuarioId, titulo, sinopsis, fechaInicio, fechaActualizacion, estado, visitas) VALUES
   -- id=1. De Yuri, enProceso, 1 capítulo
@@ -53,7 +53,7 @@ INSERT INTO FanficsTags (fanficId, tagId) VALUES
   -- f5: solo el fandom Sistemas Operativos
   (5, 2)
   -- f6: My hero academia, Bakugo Katsuki, drama
-  (6, 3), (6, 4), (6, 7)
+  (6, 3), (6, 4), (6, 7);
 
 INSERT INTO Capitulos (fanficId, numero, titulo, contenido, fechaPublicacion) VALUES
   -- id=1. f1, capítulo 1
@@ -69,4 +69,16 @@ INSERT INTO Capitulos (fanficId, numero, titulo, contenido, fechaPublicacion) VA
   (4, 1, 'Cortocircuitos', 'Entré a clase el primer dia y me senté al lado de un chico que estaba usando windows, que ingenuo.', '2026-09-20'),
   -- id=8. f6, capítulo 1
   (6, 1, 'Disfraces', 'Bakugo se encontraba en una situación complicada, sus amigos le picaban diciendole que nunca le había gustado ninguna chica, pero él sólo pensaba en sus amigos furros, en secreto.', '2026-08-15');
+
+INSERT INTO Hilos (usuarioId, fanficId, contenido, fecha, inicioCita, finCita) VALUES
+  -- id=1. Yuri sobre f2, con cita
+  (1, 2, 'Me encanta la mecánica jefe-empleado que hay, primer capítulo y ya engancha.', '2026-09-13 18:30:00', 1, 38),
+  -- id=2. Troll sobre f1, sin cita
+  (4, 1, '¿Para cuándo el siguiente capítulo? Necesito de vuelta a mis lesbianas YA.', '2026-09-14 10:15:00', NULL, NULL),
+  -- id=3. Finn sobre f2, sin cita (hilo sin respuestas)
+  (5, 2, 'Pregunta tonta: ¿Cuántos capítulos hacen falta para que acaben la casa? xd.', '2026-09-15 20:00:00', NULL, NULL),
+  -- id=4. Sin autor (usuario borrado) sobre f1 (hilo sin respuestas)
+  (NULL, 1, 'Hilo antiguo: recopilación de teorías sobre la pareja final', '2026-09-02 09:00:00', NULL, NULL),
+  -- id=5. Yuri sobre f3, con cita
+  (1, 3, 'Estoy pensando en escribir otro fanfic similar, depende del apoyo que reciba este.', '2026-10-01 12:00:00', 4, 30);
 

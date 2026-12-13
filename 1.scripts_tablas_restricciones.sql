@@ -1,4 +1,4 @@
-----------VAMOS A CREAR TABLAS YUPI---------
+----------VAMOS A CREAR TABLAS ---------
 
 --Borramos las tablas si ya existen
 
@@ -63,13 +63,17 @@ CREATE TABLE FanficsTags(
   tagId INT NOT NULL,
   
   PRIMARY KEY (fanficTagId),
+    
   FOREIGN KEY (fanficId)
-      REFERENCES Fanfics (fanficId),
+      REFERENCES Fanfics (fanficId)
+      ON DELETE CASCADE
+      ON UPDATE CASCADE,
 
   
   FOREIGN KEY (tagId)
       REFERENCES Tags (tagId),
-
+      ON DELETE RESTRICT
+      ON UPDATE CASCADE,
   UNIQUE (fanficId, tagId)
   );
 
@@ -85,13 +89,16 @@ CREATE TABLE Valoraciones(
 
     PRIMARY KEY (valoracionId),
     FOREIGN KEY (fanficId)
-        REFERENCES Fanfics (fanficId),
+        REFERENCES Fanfics (fanficId)
+        ON DELETE CASCADE
+        ON UPDATE CASCADE,
 
     FOREIGN KEY (usuarioId)
-        REFERENCES Usuarios(usuarioId),
-
+        REFERENCES Usuarios(usuarioId)
+        ON DELETE CASCADE
+        ON UPDATE CASCADE,
     UNIQUE (fanficId,usuarioId),
-    CHECK (puntuacion >= 0 AND puntuacion <= 10)
+    CHECK (puntuacion >= 0 AND puntuacion <= 10) --PUNTUACION ENTRE 0 Y 10
   );
 
 --Tabla ElemsBiblios--
@@ -109,10 +116,12 @@ CREATE TABLE ElemsBiblios(
 
     FOREIGN KEY (fanficId)
         REFERENCES Fanfics (fanficId),
-
+        ON DELETE CASCADE
+        ON UPDATE CASCADE,
     FOREIGN KEY (usuarioId)
         REFERENCES Usuarios(usuarioId),
-
+        ON DELETE CASCADE
+        ON UPDATE CASCADE,
     UNIQUE (fanficId,usuarioId)
 );
 
@@ -131,7 +140,7 @@ CREATE TABLE Capitulos(
         REFERENCES Fanfics (fanficId)
         ON DELETE CASCADE
         ON UPDATE CASCADE,
-    CHECK (CHAR_LENGTH(TRIM(contenido)) > 0),
+    CHECK (CHAR_LENGTH(TRIM(contenido)) > 0),  --RN 05 No se pueden publicar fanfics con capítulos vacíos
     CHECK (numero > 0)
 );
 
@@ -147,7 +156,7 @@ CREATE TABLE Hilos(
     
     PRIMARY KEY (hiloId),
     FOREIGN KEY (fanficId) REFERENCES Fanfics(fanficId)
-        ON DELETE CASCADE -- Aunque esto no debería ocurrir nunca porque no se puede borrar un fanfic que esté en la biblioteca de alguien.
+        ON DELETE CASCADE  -- Aunque esto no debería ocurrir nunca porque no se puede borrar un fanfic que esté en la biblioteca de alguien.
         ON UPDATE CASCADE,
     FOREIGN KEY (usuarioId) REFERENCES Usuarios(usuarioId)
         ON DELETE SET NULL
@@ -185,3 +194,20 @@ CREATE TABLE Comentarios(
   
 --Tabla Seguimientos--
 -- Implementa la relación reflexiva N:M de Usuarios que siguen a Usuarios.
+CREATE TABLE Seguimientos (
+    seguidorId INT NOT NULL, --usuario
+    seguidoId INT NOT NULL,  --escritor
+
+    PRIMARY KEY (seguidorId, seguidoId),
+   
+        FOREIGN KEY (seguidorId)
+        REFERENCES Usuarios(usuarioId)
+        ON DELETE CASCADE
+        ON UPDATE CASCADE,
+    
+        FOREIGN KEY (seguidoId)
+        REFERENCES Usuarios(usuarioId)
+        ON DELETE CASCADE
+        ON UPDATE CASCADE,
+
+) ;

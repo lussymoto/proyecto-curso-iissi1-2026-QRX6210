@@ -143,7 +143,6 @@ para organizar mis lecturas pendientes y completadas.
 
 **Prueba de aceptación:**
 - Se aplica el filtro de estado y se devuelven exclusivamente los fanfics de la biblioteca del usuario con ese estado asignado.
-- Si el usuario ha marcado ningún fanfic como favorito, la lista estará vacía.
 
 #### R.F.07. Consultar Fanfics Favoritos
 
@@ -153,6 +152,7 @@ para acceder rápidamente a ellas.
 
 **Prueba de aceptación**
 - Se listan únicamente los fanfics añadidos a la biblioteca del usuario que se han marcado como favoritos.
+- Si el usuario ha marcado ningún fanfic como favorito, la lista estará vacía.
 
 #### R.F.08. Consultar Fanfics por Escritor
 

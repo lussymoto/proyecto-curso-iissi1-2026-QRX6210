@@ -31,11 +31,10 @@ END //
 
 --PROCEDIMIENTOS
 
-CREATE OR REPLACE PROCEDURE
-  CrearFanfic(u INT, t VARCHAR(100), s TEXT,  e ENUM('enProceso', 'completado'))
+CREATE OR REPLACE PROCEDURE pCrearFanfic(u INT, t VARCHAR(100), s TEXT,  e ENUM('enProceso', 'completado'))
 BEGIN
-    INSERT INTO Fanfics(titulo, sinopsis, estado,visitas, fechaInicio, fechaActualizacion)
-    VALUES(t, s, e, 0, SYSDATE(), SYSDATE());
+    INSERT INTO Fanfics(p_usuarioId, titulo, sinopsis, estado,visitas, fechaInicio, fechaActualizacion)
+    VALUES(u, t, s, e, 0, SYSDATE(), SYSDATE());
 
     SELECT 'Fanfic se ha creado' AS mensaje;
 END//
@@ -47,8 +46,7 @@ BEGIN
     SELECT 'Fanfic borrado' AS mensaje;
 END//
 
-CREATE OR REPLACE PROCEDURE
-  CrearUsuario(n VARCHAR(64), e VARCHAR(64), c VARCHAR(32))
+CREATE OR REPLACE PROCEDURE pCrearUsuario(n VARCHAR(64), e VARCHAR(64), c VARCHAR(32))
 BEGIN
     INSERT INTO Usuarios(nombre, email, contrasena)
     VALUES(n, e, c);
@@ -84,9 +82,9 @@ BEGIN
     VALUES (p_usuarioId, p_fanficId, p_puntuacion, p_texto, CURDATE());
 END //
 
-CREATE OR REPLACE PROCEDURE GuardarBiblioteca(u INT, f INT, fav BOOLEAN)
+CREATE OR REPLACE PROCEDURE pGuardarBiblioteca(u INT, f INT, fav BOOLEAN)
 BEGIN
-    INSERT INTO ElemBiblios(idUsuario, idFanfic, fecha, progreso, favorito)
+    INSERT INTO ElemBiblios(usuarioId, fanficId, fecha, progreso, favorito)
     VALUES(u, f, SYSDATE(), p , fav);
 
     SELECT 'Fanfic guardado en la biblioteca' AS mensaje;

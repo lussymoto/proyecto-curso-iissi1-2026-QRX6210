@@ -1,15 +1,15 @@
 -- -----------------------------------------------------------------------------
 -- R.F.01. Consultar Comentarios por Capítulo
--- Lista todos los comentarios de un capítulo concreto (autor, texto y fecha).
+-- Lista todos los comentarios de un capítulo concreto (numero, texto y fecha).
 -- -----------------------------------------------------------------------------
 SET @capituloId = 1;
 
-SELECT cap.numero AS autor, c.contenido, c.fechaPublicacion
+SELECT cap.numero, c.contenido, c.fechaPublicacion
 FROM Comentarios c
 JOIN Usuarios u ON c.usuarioId = u.usuarioId
 JOIN Capitulos cap ON c.capituloId = cap.capituloId
 WHERE c.capituloId = @capituloId
-ORDER BY cap.numero ASC;
+ORDER BY cap.fechaPublicacion ASC;
 
 
 -- -----------------------------------------------------------------------------

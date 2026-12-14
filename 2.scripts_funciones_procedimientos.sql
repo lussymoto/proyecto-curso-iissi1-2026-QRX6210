@@ -48,7 +48,7 @@ END//
 
 CREATE OR REPLACE PROCEDURE pCrearUsuario(n VARCHAR(64), e VARCHAR(64), c VARCHAR(32))
 BEGIN
-    INSERT INTO Usuarios(nombre, email, contrasena)
+    INSERT INTO Usuarios(nombre, email, contraseña)
     VALUES(n, e, c);
 
     SELECT 'Usuario registrado correctamente' AS mensaje;

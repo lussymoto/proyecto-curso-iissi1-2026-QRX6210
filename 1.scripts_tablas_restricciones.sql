@@ -19,7 +19,7 @@ CREATE TABLE Usuarios (
     usuarioId INT NOT NULL AUTO_INCREMENT,
     nombre VARCHAR(64) NOT NULL,
     email VARCHAR(64) NOT NULL,
-    contrasena VARCHAR(32) NOT NULL,
+    contraseña VARCHAR(32) NOT NULL,
     info TEXT,
     foto VARCHAR(500), -- Guarda el URL de la imagen
     PRIMARY KEY (usuarioId),

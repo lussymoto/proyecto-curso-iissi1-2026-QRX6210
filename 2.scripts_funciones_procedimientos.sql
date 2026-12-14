@@ -1,4 +1,4 @@
-DELIMETER //
+DELIMITER //
 
 -- FUNCIONES
 

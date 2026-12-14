@@ -194,7 +194,7 @@ CREATE TABLE Comentarios(
   
 --Tabla Seguimientos--
 -- Implementa la relación reflexiva N:M de Usuarios que siguen a Usuarios.
-CREATE TABLE Seguimientos (
+CREATE TABLE Seguidores (
     seguidorId INT NOT NULL, --usuario
     seguidoId INT NOT NULL,  --escritor
 

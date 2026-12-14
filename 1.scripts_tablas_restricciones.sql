@@ -33,7 +33,7 @@ CREATE TABLE Fanfics (
     usuarioId INT,
     titulo VARCHAR(100) NOT NULL,
     sinopsis TEXT,
-    fechaInicio DATE NOT NULL,
+    fechaInicio DATE ,
     fechaActualizacion DATE,
     estado ENUM('enProceso' ,'completado', 'cancelado'),
     visitas INT ,

@@ -8,9 +8,9 @@ BEFORE INSERT ON Valoraciones FOR EACH ROW
 BEGIN
     DECLARE autorFanficId INT;
 
-    SELECT usuarioId INTO autorFanficId
-    FROM Fanfics
-    WHERE fanficId = new.fanficId;
+    SET autorFanficId = (SELECT usuarioId
+                         FROM Fanfics
+                         WHERE fanficId = new.fanficId);
 
     IF (new.usuarioId = autorFanficId) THEN
         SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 
@@ -30,9 +30,9 @@ BEFORE DELETE ON Fanfics FOR EACH ROW
 BEGIN
     DECLARE totalBibliotecas INT;
 
-    SELECT COUNT(*) INTO totalBibliotecas
-    FROM ElemBiblio
-    WHERE fanficId = old.fanficId AND usuarioId != old.usuarioId;
+    SET totalBibliotecas = (SELECT COUNT(*)
+                            FROM ElemBiblio
+                            WHERE fanficId = old.fanficId AND usuarioId != old.usuarioId);
 
     IF (totalBibliotecas > 0) THEN
         SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 
@@ -73,7 +73,7 @@ CREATE OR REPLACE TRIGGER tActualizarFechaFanfic
 AFTER INSERT ON Capitulos FOR EACH ROW
 BEGIN
     UPDATE Fanfics
-    SET fechaActualizacion = CURRENT_DATE()
+    SET fechaActualizacion = SYSDATE()
     WHERE fanficId = new.fanficId;
 END //
 DELIMITER ;

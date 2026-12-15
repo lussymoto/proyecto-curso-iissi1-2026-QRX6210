@@ -21,7 +21,7 @@ SET @usuarioId = 1;
 SELECT u.usuarioId, u.nombre, u.info
 FROM Usuarios u
 JOIN Seguidores s ON u.usuarioId = s.seguidoId
-WHERE s.seguidorId = @usuarioId
+WHERE s.seguidorId = @usuarioId;
 
 
 -- -----------------------------------------------------------------------------

@@ -1,12 +1,12 @@
 INSERT INTO Usuarios (nombre, email, contraseña, info, foto) VALUES
   -- Usuario con info y foto
-  ('Yuri', 'yuri67@gmail.com', 'scissors#1F4n', 'lvl 19 || Escritora amateur', 'https://github.com/lussymoto/proyecto-curso-iissi1-2026-QRX6210/blob/main/assets/madokapfp.jpg')
+  ('Yuri', 'yuri67@gmail.com', 'scissors#1F4n', 'lvl 19 || Escritora amateur', 'https://github.com/lussymoto/proyecto-curso-iissi1-2026-QRX6210/blob/main/assets/madokapfp.jpg'),
   -- Usuario solo con info
-  ('Vegeta777' , 'vegetareal@gmail.com', 'M1n3Cr4Ft', 'Hey, muy buenas a todos, guapísimos, aquí Vegetta777', NULL)
+  ('Vegeta777' , 'vegetareal@gmail.com', 'M1n3Cr4Ft', 'Hey, muy buenas a todos, guapísimos, aquí Vegetta777', NULL),
   -- Usuario solo con foto
-  ('Tuxx', 'archlinux@gmail.com', 'camb1ate4LinuX', NULL, 'https://github.com/lussymoto/proyecto-curso-iissi1-2026-QRX6210/blob/main/assets/archpfp.jpg?raw=true')
-  --Usuarios sin foto ni info
-  ('Troll', 'troll999@gmail.com', 'C0nTr4S3ñ4', NULL, NULL)
+  ('Tuxx', 'archlinux@gmail.com', 'camb1ate4LinuX', NULL, 'https://github.com/lussymoto/proyecto-curso-iissi1-2026-QRX6210/blob/main/assets/archpfp.jpg?raw=true'),
+  -- Usuarios sin foto ni info
+  ('Troll', 'troll999@gmail.com', 'C0nTr4S3ñ4', NULL, NULL),
   ('Finn', 'finn@gmail.com', 'elF1n4l', NULL, NULL);
 
 INSERT INTO Fanfics (usuarioId, titulo, sinopsis, fechaInicio, fechaActualizacion, estado, visitas) VALUES
@@ -43,15 +43,15 @@ INSERT INTO Tags (nombre, tipoTag) VALUES
 
 INSERT INTO FanficsTags (fanficId, tagId) VALUES
   -- f1: My hero academia, romance, girls love
-  (1, 3), (1, 8), (2, 9)
+  (1, 3), (1, 8), (2, 9),
   -- f2: My Hero Academia, drama, romance
-  (2, 3), (2, 7), (2, 8) 
+  (2, 3), (2, 7), (2, 8),
   -- f3: Green yuri, Mitsuki Koga, romance, slow burn
-  (3, 1), (3, 5), (3, 8), (1, 10)
+  (3, 1), (3, 5), (3, 8), (1, 10),
   -- f4: Sistemas Operativos, comedia, drama, romance
-  (4, 2), (4, 6), (4, 7), (4, 8)
+  (4, 2), (4, 6), (4, 7), (4, 8),
   -- f5: solo el fandom Sistemas Operativos
-  (5, 2)
+  (5, 2),
   -- f6: My hero academia, Bakugo Katsuki, drama
   (6, 3), (6, 4), (6, 7);
 

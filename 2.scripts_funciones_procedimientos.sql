@@ -33,7 +33,7 @@ END //
 
 CREATE OR REPLACE PROCEDURE pCrearFanfic(u INT, t VARCHAR(100), s TEXT,  e ENUM('enProceso', 'completado'))
 BEGIN
-    INSERT INTO Fanfics(p_usuarioId, titulo, sinopsis, estado,visitas, fechaInicio, fechaActualizacion)
+    INSERT INTO Fanfics(usuarioId, titulo, sinopsis, estado,visitas, fechaInicio, fechaActualizacion)
     VALUES(u, t, s, e, 0, SYSDATE(), SYSDATE());
 
     SELECT 'Fanfic se ha creado' AS mensaje;

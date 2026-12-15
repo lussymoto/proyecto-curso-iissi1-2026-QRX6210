@@ -29,7 +29,7 @@ BEGIN
     RETURN (SELECT COUNT(*) FROM Capitulos WHERE fanficId = p_fanficId);
 END //
 
---PROCEDIMIENTOS
+-- PROCEDIMIENTOS
 
 CREATE OR REPLACE PROCEDURE pCrearFanfic(u INT, t VARCHAR(100), s TEXT,  e ENUM('enProceso', 'completado'))
 BEGIN
@@ -58,7 +58,7 @@ END//
 CREATE OR REPLACE PROCEDURE
   AnadirCapitulo(f INT, n INT, t VARCHAR(80), c TEXT)
 BEGIN
-    INSERT INTO Capitulo(idFanfic, numero, titulo,contenido, fechaPublicacion)
+    INSERT INTO Capitulo(fanficId, numero, titulo, contenido, fechaPublicacion)
     VALUES(f, n, t, c, SYSDATE());
 
     SELECT 'Capitulo añadido correctamente' AS mensaje;
@@ -70,9 +70,10 @@ BEGIN
     IF (cont IS NOT NULL) THEN
         UPDATE Capitulo
         SET titulo = t,contenido = cont
-        WHERE idCapitulo = c;
+        WHERE capituloId = c;
 
         SELECT 'Capitulo modificado' AS mensaje;
+    END IF;
 END//
 
 CREATE OR REPLACE PROCEDURE pValorarFanfic(
@@ -82,7 +83,7 @@ BEGIN
     VALUES (p_usuarioId, p_fanficId, p_puntuacion, p_texto, CURDATE());
 END //
 
-CREATE OR REPLACE PROCEDURE pGuardarBiblioteca(u INT, f INT, fav BOOLEAN)
+CREATE OR REPLACE PROCEDURE pGuardarBiblioteca(u INT, f INT, p ENUM('leido', 'leyendo', 'sinEmpezar'), fav BOOLEAN)
 BEGIN
     INSERT INTO ElemBiblios(usuarioId, fanficId, fecha, progreso, favorito)
     VALUES(u, f, SYSDATE(), p , fav);

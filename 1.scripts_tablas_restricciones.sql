@@ -1,17 +1,17 @@
-----------VAMOS A CREAR TABLAS ---------
+-- --------VAMOS A CREAR TABLAS ---------
 
---Borramos las tablas si ya existen
+-- Borramos las tablas si ya existen
 
-DROP TABLE IF EXISTS ElemsBiblios;
-DROP TABLE IF EXISTS Seguimientos;
+DROP TABLE IF EXISTS Elembiblios;
+DROP TABLE IF EXISTS Seguidores;
 DROP TABLE IF EXISTS Comentarios;
 DROP TABLE IF EXISTS Valoraciones;
 DROP TABLE IF EXISTS Hilos;
-DROP TABLE IF EXISTS Usuarios;
 DROP TABLE IF EXISTS Capitulos;
 DROP TABLE IF EXISTS FanficsTags;
 DROP TABLE IF EXISTS Fanfics;
 DROP TABLE IF EXISTS Tags;
+DROP TABLE IF EXISTS Usuarios;
 
 
 -- Tabla Usuarios
@@ -27,7 +27,7 @@ CREATE TABLE Usuarios (
   
 );
 
---Tabla Fanfics
+-- Tabla Fanfics
 CREATE TABLE Fanfics (
     fanficId INT NOT NULL AUTO_INCREMENT,
     usuarioId INT,
@@ -45,7 +45,7 @@ CREATE TABLE Fanfics (
         ON UPDATE CASCADE
 );
 
---Tabla Tags
+-- Tabla Tags
 CREATE TABLE Tags(
     tagId INT NOT NULL AUTO_INCREMENT,
     nombre VARCHAR(80) NOT NULL,
@@ -71,14 +71,14 @@ CREATE TABLE FanficsTags(
 
   
   FOREIGN KEY (tagId)
-      REFERENCES Tags (tagId),
+      REFERENCES Tags (tagId)
       ON DELETE RESTRICT
       ON UPDATE CASCADE,
   UNIQUE (fanficId, tagId)
   );
 
---Tabla Valoraciones--
---Es una Clase Relacion q se ve como una relacion N:M --
+-- Tabla Valoraciones--
+-- Es una Clase Relacion q se ve como una relacion N:M --
 CREATE TABLE Valoraciones(
     valoracionId INT NOT NULL AUTO_INCREMENT,
     fanficId INT NOT NULL,
@@ -98,13 +98,13 @@ CREATE TABLE Valoraciones(
         ON DELETE CASCADE
         ON UPDATE CASCADE,
     UNIQUE (fanficId,usuarioId),
-    CHECK (puntuacion >= 0 AND puntuacion <= 10) --PUNTUACION ENTRE 0 Y 10
+    CHECK (puntuacion >= 0 AND puntuacion <= 10) -- PUNTUACION ENTRE 0 Y 10
   );
 
---Tabla ElemsBiblios--
---Es una Clase Relacion q se ve como una relacion N:M --
+-- Tabla ElemBiblios--
+-- Es una Clase Relacion q se ve como una relacion N:M --
 
-CREATE TABLE ElemsBiblios(
+CREATE TABLE ElemBiblios(
     elembiblioId INT NOT NULL AUTO_INCREMENT,
     fanficId INT NOT NULL,
     usuarioId INT NOT NULL,
@@ -115,17 +115,17 @@ CREATE TABLE ElemsBiblios(
     PRIMARY KEY (elembiblioId),
 
     FOREIGN KEY (fanficId)
-        REFERENCES Fanfics (fanficId),
+        REFERENCES Fanfics (fanficId)
         ON DELETE CASCADE
         ON UPDATE CASCADE,
     FOREIGN KEY (usuarioId)
-        REFERENCES Usuarios(usuarioId),
+        REFERENCES Usuarios(usuarioId)
         ON DELETE CASCADE
         ON UPDATE CASCADE,
     UNIQUE (fanficId,usuarioId)
 );
 
---Tabla Capitulos--
+-- Tabla Capitulos--
 CREATE TABLE Capitulos(
     capituloId INT NOT NULL AUTO_INCREMENT,
     fanficId INT NOT NULL,
@@ -140,11 +140,11 @@ CREATE TABLE Capitulos(
         REFERENCES Fanfics (fanficId)
         ON DELETE CASCADE
         ON UPDATE CASCADE,
-    CHECK (CHAR_LENGTH(TRIM(contenido)) > 0),  --RN 05 No se pueden publicar fanfics con capítulos vacíos
+    CHECK (CHAR_LENGTH(TRIM(contenido)) > 0),  -- RN 05 No se pueden publicar fanfics con capítulos vacíos
     CHECK (numero > 0)
 );
 
---Tabla Hilos--
+-- Tabla Hilos--
 CREATE TABLE Hilos(
     hiloId INT NOT NULL AUTO_INCREMENT,
     usuarioId INT,
@@ -165,7 +165,7 @@ CREATE TABLE Hilos(
     CHECK (inicioCita < finCita)
 );
 
---Tabla Comentarios--
+-- Tabla Comentarios--
 CREATE TABLE Comentarios(
     comentarioId INT NOT NULL AUTO_INCREMENT,
     usuarioId INT,
@@ -181,22 +181,22 @@ CREATE TABLE Comentarios(
         ON UPDATE CASCADE,
     FOREIGN KEY (capituloId) REFERENCES Capitulos(capituloId)
         ON DELETE CASCADE
-        ON UPDATE CASCADE,
+        ON UPDATE RESTRICT,
     FOREIGN KEY (hiloId) REFERENCES Hilos(hiloId)
         ON DELETE CASCADE
-        ON UPDATE CASCADE,
+        ON UPDATE RESTRICT,
     FOREIGN KEY (comentarioRespondidoId) REFERENCES Comentarios(comentarioId)
         ON DELETE CASCADE
-        ON UPDATE CASCADE,
+        ON UPDATE RESTRICT,
 
-    CHECK ((hiloId IS NOT NULL) + (capituloId IS NOT NULL) + (comentarioRespondidoId IS NOT NULL) = 1), -- Solo puede ser no nulo uno de los tres
+    CHECK ((hiloId IS NOT NULL) + (capituloId IS NOT NULL) + (comentarioRespondidoId IS NOT NULL) = 1) -- Solo puede ser no nulo uno de los tres
 );
   
---Tabla Seguimientos--
+-- Tabla Seguimientos--
 -- Implementa la relación reflexiva N:M de Usuarios que siguen a Usuarios.
 CREATE TABLE Seguidores (
-    seguidorId INT NOT NULL, --usuario
-    seguidoId INT NOT NULL,  --escritor
+    seguidorId INT NOT NULL, -- usuario
+    seguidoId INT NOT NULL,  -- escritor
 
     PRIMARY KEY (seguidorId, seguidoId),
    
@@ -208,6 +208,5 @@ CREATE TABLE Seguidores (
         FOREIGN KEY (seguidoId)
         REFERENCES Usuarios(usuarioId)
         ON DELETE CASCADE
-        ON UPDATE CASCADE,
-
+        ON UPDATE CASCADE
 ) ;
